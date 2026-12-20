@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>theHunter Challenge-Rad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeae0;--sf:#fbf8f2;--sa:#e6dfd2;--sh:#ddd4c3;--ink:#1b1e1a;--mu:#5b5f57;--ln:rgba(27,30,26,.13);--br:#a8711e;--br2:#c5882a;--bi:#fff;--ok:#256835;--okb:rgba(37,104,53,.11);--no:#a93226;--nob:rgba(169,50,38,.11);--fd:'Barlow Condensed',system-ui,sans-serif;--fs:'Plus Jakarta Sans',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+html.dark{--bg:#0d120e;--sf:#151c17;--sa:#1c261f;--sh:#243028;--ink:#ece7dc;--mu:#98a299;--ln:rgba(212,162,76,.17);--br:#d4a24c;--br2:#e5b864;--bi:#101410;--ok:#65c178;--okb:rgba(101,193,120,.14);--no:#ec6d61;--nob:rgba(236,109,97,.14)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--fs);min-height:100%;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}
+.fd{font-family:var(--fd)}.fm{font-family:var(--fm);font-variant-numeric:tabular-nums}.hide{display:none!important}
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--ln);background:var(--bg);backdrop-filter:blur(10px)}
+.h-in{max-width:1150px;margin:0 auto;padding:0 16px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{background:0;border:0;padding:0;font:700 24px/1 var(--fd);white-space:nowrap}.brand span{color:var(--br)}
+nav{display:flex;gap:22px}.ntab{background:0;border:0;padding:8px 0;font-size:14px;font-weight:600;color:var(--mu);border-bottom:2px solid transparent;white-space:nowrap}
+.ntab.act{color:var(--ink);border-bottom-color:var(--br)}.ntab:hover{color:var(--ink)}
+.ctrls{display:flex;align-items:center;gap:6px}.ibtn{height:34px;min-width:34px;padding:0 8px;border:1px solid var(--ln);background:var(--sf);border-radius:7px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.ibtn:hover{background:var(--sh)}
+.mnav{display:none;border-top:1px solid var(--ln)}.mnav button{flex:1;padding:9px;background:0;border:0;border-bottom:2px solid transparent;font-size:12px;font-weight:600;color:var(--mu)}.mnav button.act{color:var(--ink);border-bottom-color:var(--br)}
+@media(max-width:740px){nav{display:none}.mnav{display:flex}}
+main{max-width:1150px;margin:0 auto;padding:22px 16px 48px}
+.stage{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--ln);background:radial-gradient(ellipse at 50% 0%,#213125 0%,#0f1511 62%,#0b0f0c 100%);padding:22px;box-shadow:0 24px 60px -30px rgba(0,0,0,.65);color:#ece7dc}
+.stage-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:12px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.steps .cur{color:var(--br);font-weight:700}.steps .dn{color:#ece7dc}.steps .td{color:#7f8a81}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.opts label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.opts select{background:#151c17;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:3px 7px;font-weight:600;color:#ece7dc}
+.opts input[type=checkbox]{width:15px;height:15px;accent-color:#d4a24c}
+.rl-wrap{position:relative;user-select:none}
+.rl{position:relative;height:224px;width:100%;overflow:hidden;border-radius:12px;border:1px solid rgba(212,162,76,.18);background:rgba(12,16,13,.88);perspective:760px;cursor:grab;touch-action:pan-y;outline:0}
+.rl.drag{cursor:grabbing}
+.rl:before,.rl:after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:20;pointer-events:none}
+.rl:before{left:0;background:linear-gradient(90deg,#0c100d,rgba(12,16,13,.65) 50%,transparent)}
+.rl:after{right:0;background:linear-gradient(270deg,#0c100d,rgba(12,16,13,.65) 50%,transparent)}
+.mk{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(212,162,76,.8);box-shadow:0 0 14px rgba(212,162,76,.65);z-index:30;pointer-events:none}
+.needle{position:absolute;left:50%;top:0;z-index:40;transform:translateX(-50%);transform-origin:top center;pointer-events:none}
+.track{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.wcard{position:absolute;left:50%;margin-left:-74px;width:148px;height:176px;border-radius:9px;overflow:hidden;background:#161c18;border:1px solid rgba(255,255,255,.13);display:flex;flex-direction:column;box-shadow:0 10px 28px -10px rgba(0,0,0,.8);will-change:transform,opacity}
+.wcard.win{border:2px solid var(--br2);animation:wp 1.4s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes wp{0%{box-shadow:0 0 0 0 rgba(212,162,76,.55)}50%{box-shadow:0 0 28px 6px rgba(212,162,76,.45)}100%{box-shadow:0 0 18px 2px rgba(212,162,76,.35)}}
+.wcard .art{height:110px;width:100%;overflow:hidden;position:relative;flex-shrink:0}
+.wcard .art img{width:100%;height:100%;object-fit:cover;display:block}
+.wcard .art.wpn img{object-fit:contain;padding:6px;background:radial-gradient(circle at 50% 45%,var(--tc)44,#151b17 74%,#0d110e)}
+.wcard .meta{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 7px;text-align:center;border-top:2px solid var(--tc,#d4a24c)}
+.wcard .meta b{font:600 14px/1.12 var(--fd);color:#f0ece2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wcard .meta.chl b{font-size:12px;-webkit-line-clamp:3}
+.wcard .meta small{font:500 10.5px/1.2 var(--fm);color:#a5b0a6;margin-top:2px}
+.rl-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:#98a299}
+.rl-nav button{border:1px solid var(--ln);background:rgba(21,28,23,.9);color:#ece7dc;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.rl-nav button:hover{background:#243028}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn-p{flex:1;min-width:210px;padding:13px 20px;border:0;border-radius:11px;background:var(--br);color:#101410;font-weight:700;font-size:15px}
+.btn-p:hover:not(:disabled){background:var(--br2)}
+.btn-s{padding:13px 18px;border:1px solid rgba(255,255,255,.22);border-radius:11px;background:rgba(255,255,255,.09);color:#f3efe6;font-weight:600;font-size:14px;white-space:nowrap}
+.btn-s.stop{border-color:rgba(236,109,97,.6);background:rgba(236,109,97,.18);color:#ffd7d3}
+.msg{margin:8px 0 0;text-align:center;font-size:12px;color:#f2b3a8}
+.sec{margin-top:28px}.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:16px}
+.sec-h h2{margin:0;font:600 26px/1.1 var(--fd)}
+.btn-o{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.btn-o:hover:not(:disabled){background:var(--sh)}
+.btn-o.ac{background:var(--br);border-color:var(--br);color:var(--bi)}
+.empty{border:1px dashed var(--ln);border-radius:12px;padding:34px 16px;text-align:center;color:var(--mu);font-size:14px}
+.res-box{display:grid;grid-template-columns:240px 1fr;gap:18px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);padding:14px}
+@media(max-width:720px){.res-box{grid-template-columns:1fr}}
+.res-img{height:156px;border-radius:8px;overflow:hidden;background:#121713}.res-img img{width:100%;height:100%;object-fit:cover}
+.res-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.res-top h3{margin:2px 0;font:600 30px/1.05 var(--fd)}
+.call-btn{border:1px solid var(--br);background:rgba(212,162,76,.13);color:var(--br);border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.kgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:8px}
+.kcell{border:1px solid var(--ln);border-radius:7px;padding:6px 2px;text-align:center;font:600 13px/1.1 var(--fm);opacity:.3}
+.kcell.in{opacity:1}.kcell.ok{border-color:var(--ok);background:var(--okb);color:var(--ok)}.kcell.no{border-color:var(--no);background:var(--nob);color:var(--no)}.kcell.sk{background:var(--sa);color:var(--mu)}.kcell.hl{outline:2px solid var(--br);outline-offset:1px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:12px}
+.lcard{border:1px solid var(--ln);border-radius:11px;overflow:hidden;background:var(--sf);display:flex;flex-direction:column}
+.lcard.rep{border-color:var(--br)}.lcard:hover{background:var(--sh)}
+.lcard .art{height:112px;overflow:hidden;background:#121713}.lcard .art img{width:100%;height:100%;object-fit:contain;padding:6px}.lcard .art.res img{object-fit:cover;padding:0}
+.lcard .body{padding:10px 12px;border-top:2px solid var(--tc,var(--ln));flex:1}
+.lcard .body b{display:block;font:600 17px/1.15 var(--fd)}.lcard .body small{display:block;font:500 11.5px/1.3 var(--fm);color:var(--mu);margin-top:2px}
+.lcard .body .swp{margin-top:5px;font-size:11px;font-weight:600;color:var(--br)}
+.mrow{display:grid;grid-template-columns:250px 1fr;gap:14px;margin-top:14px}@media(max-width:720px){.mrow{grid-template-columns:1fr}}
+.mcard{border:1px solid var(--br);border-radius:12px;background:var(--sf);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.mcard h3{margin:6px 0 0;font:600 24px/1.2 var(--fd)}.mcard p{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--ln);font-size:14px;color:var(--mu)}.mcard p strong{color:var(--no)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:14px 0}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:var(--sa)}
+.seg button{border:0;background:0;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;color:var(--mu)}.seg button.act{background:var(--sf);color:var(--ink)}
+.srch{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:7px 12px;min-width:220px;font-size:13px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dcard{border:1px solid var(--ln);border-radius:11px;background:var(--sf);padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;text-align:left;width:100%}
+.dcard.on{border-color:var(--br)}.dcard.off{opacity:.6}.dcard:hover{background:var(--sh)}
+.chk{width:20px;height:20px;border-radius:5px;border:1px solid var(--ln);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:700}
+.dcard.on .chk{background:var(--br);border-color:var(--br);color:var(--bi)}
+.form-box{border:1px solid var(--ln);border-radius:12px;background:var(--sf);padding:16px;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-top:10px}@media(max-width:780px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid input,.fgrid select{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px}
+.dz{border:1px dashed var(--ln);border-radius:12px;background:var(--sf);padding:22px;text-align:center;margin-bottom:14px}.dz.on{border-color:var(--br);background:rgba(212,162,76,.08)}
+.iacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}.iacts button,.iacts a{border:1px solid var(--ln);background:var(--bg);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:600;color:var(--ink);text-decoration:none}
+.iacts a{margin-left:auto;border:0;background:0;color:var(--mu)}.iacts a:hover{color:var(--br)}
+.mu{color:var(--mu);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-in">
+    <button class="brand" id="goHome">theHunter <span id="subLbl"></span></button>
+    <nav id="dnav"></nav>
+    <div class="ctrls">
+      <select id="langSel" class="ibtn" aria-label="Language"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select>
+      <button id="muteBtn" class="ibtn" title="Sound"></button>
+      <button id="themeBtn" class="ibtn" title="Theme"></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav"></div>
+</header>
+<main id="app"></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const parseR=s=>{const a=String(s).split('-').map(Number);return[a[0]||1,a[1]||a[0]||9]};
+const clsOf=s=>{const[a,b]=parseR(s),o=[];for(let i=a;i<=b;i++)o.push(i);return o};
+const covW=(w,c)=>{const[a,b]=parseR(w.r);return c>=a&&c<=b};
+const du=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+const TC={G:'#4f82c4',S:'#cc8337',H:'#c4514e',B:'#4da364',A:'#946ac2'};
+const DEF_OFF=['hpp','rap','new','par','mis','ran','awa','rev'];
+const PK=[
+  {k:'ass',n:'Assorted Sidearms'},{k:'wp1',n:'Weapon Pack 1'},{k:'wp2',n:'Weapon Pack 2'},{k:'wp3',n:'Weapon Pack 3'},
+  {k:'duck',n:'Duck and Cover'},{k:'goose',n:'Wild Goose Chase Gear'},{k:'smoke',n:'Smoking Barrels'},
+  {k:'hcw',n:'High Caliber Weapons'},{k:'mod',n:'Modern Rifle Pack'},{k:'rap',n:'Rapid Hunt Rifle Pack'},
+  {k:'hc',n:"Hunters' Choice Bolt-Action"},{k:'hpp',n:'Hunter Power Pack'},{k:'hth',n:'High Tech Hunting Pack'},{k:'bear',n:'Bearclaw Bow'}
+];
+const M0=[
+  {id:'hirschfelden',n:'Hirschfelden',c:'1-6',k:'',b:'f',call:'red_deer'},
+  {id:'layton',n:'Layton Lake',c:'1-8',k:'',b:'f',call:'whitetail'},
+  {id:'medved',n:'Medved-Taiga',c:'1-9',k:'med',b:'t',call:'brown_bear'},
+  {id:'vurhonga',n:'Vurhonga Savanna',c:'1-9',k:'vur',b:'s',call:'lion'},
+  {id:'parque',n:'Parque Fernando',c:'1-8',k:'par',b:'d',call:'red_deer'},
+  {id:'yukon',n:'Yukon Valley',c:'1-9',k:'yuk',b:'t',call:'brown_bear'},
+  {id:'cuatro',n:'Cuatro Colinas',c:'1-6',k:'cua',b:'d',call:'wolf'},
+  {id:'silverridge',n:'Silver Ridge Peaks',c:'1-8',k:'sil',b:'m',call:'elk'},
+  {id:'teawaroa',n:'Te Awaroa',c:'1-6',k:'awa',b:'m',call:'red_deer'},
+  {id:'rancho',n:'Rancho del Arroyo',c:'1-7',k:'ran',b:'d',call:'bobcat'},
+  {id:'mississippi',n:'Mississippi Acres',c:'1-7',k:'mis',b:'w',call:'alligator'},
+  {id:'revontuli',n:'Revontuli Coast',c:'1-8',k:'rev',b:'c',call:'waterfowl'},
+  {id:'newengland',n:'New England Mountains',c:'1-8',k:'new',b:'m',call:'moose'},
+  {id:'emerald',n:'Emerald Coast Australia',c:'1-8',k:'eme',b:'c',call:'crocodile'},
+  {id:'sundarpatan',n:'Sundarpatan Nepal',c:'1-9',k:'sun',b:'m',call:'tiger'}
+];
+const W=[
+  ['Ranger .243','G','2-6','','bolt'],['.270 Huntsman','G','4-8','','bolt'],['Rangemaster 338','G','6-9','','break'],
+  ['7mm Regent Magnum','G','5-8','','break'],['.223 Docent','G','1-3','','bolt'],['Whitlock Model 86 (.30-30)','G','3-6','','lever'],
+  ['Coachmate Lever (.45-70)','G','5-8','','lever'],['Caversham Steward 12G','S','1-8','','double'],['Cacciatore 12G','S','1-8','','pump'],
+  ['Focoso .357','H','2-5','','revolver'],['Rhino 454','H','4-9','','revolver'],['Panther .44 Magnum','H','3-6','','revolver'],
+  ['Razorback CB 60','B','1-8','','compound'],['Hawk Edge CB 70','B','1-8','','compound'],
+  ['Davani 40 (10 mm)','H','2-4','ass','pistol'],['R.Cuomo .243','H','2-6','ass','break'],['Rolleston .45 Colt','H','2-4','ass','revolver'],
+  ['Virant .22LR','G','1-2','wp1','semi'],['Houyi Recurve','B','1-8','wp1','recurve'],['CrossPoint CB 165','A','1-9','wp1','crossbow'],
+  ['Mangiafico 410/45 Colt','H','1-4','wp2','revolver'],['Grelck Drilling','S','1-8','wp2','double'],['Solokhin MN1890','G','4-7','wp2','bolt'],
+  ['Andersson .22LR','H','1-2','wp3','pistol'],['Eckers .30-06','G','4-8','wp3','bolt'],['Vasquez Cyclone .45 (Luft)','G','2-4','wp3','airgun'],
+  ['Nordin 20SA','S','1-6','duck','semi'],['Strecker SxS 20G','S','1-6','goose','double'],
+  ['Miller Model 1891 (10G)','S','1-8','smoke','lever'],['M1 Iwaniec','G','4-8','smoke','semi'],['Hudzik .50 Caplock','G','4-8','smoke','muzzle'],
+  ['Strandberg 10SA','S','1-8','hcw','semi'],['Arzyna .300 Mag','G','6-9','hcw','semi'],['Moradi Model 1894','G','3-6','hcw','lever'],['Jernberg .45-70 (Contender)','H','5-8','hcw','break'],
+  ['Zarza-10 .308','G','4-8','mod','semi'],['Zarza-15 .223','G','1-3','mod','semi'],['Zarza-15 .22LR','G','1-2','mod','semi'],
+  ['Perry .308','G','4-8','rap','semi'],['Quist Reaper 7.62x39','G','2-4','rap','semi'],['Hansson .30-06','G','4-8','rap','semi'],
+  ['Vallgarda .375','G','7-9','hc','bolt'],['Fors Elite .300','G','2-5','hc','bolt'],['Johansson .450','G','5-8','hc','bolt'],
+  ['Olsson Model 23','G','4-8','hpp','bolt'],['Malmer 7mm Magnum','G','5-8','hpp','bolt'],['Tsurugi LRR .338','G','6-9','hpp','bolt'],
+  ['Koter CB 65','B','1-8','hth','compound'],['Bearclaw CB 60','B','1-8','bear','compound'],
+  ['King 470DB','G','7-9','vur','double'],['Alexander Longbow','B','1-8','sil','recurve'],['Mårtensson 6.5mm','G','3-6','cua','bolt'],
+  ['F.L. Sporter .303','G','4-7','awa','bolt'],['Couso Model 1897','S','1-6','ran','pump'],['Kullman .22H','G','1-3','mis','bolt'],
+  ['.300 Canning Magnum','G','6-9','yuk','bolt'],['Curman .50 Inline','G','4-8','new','muzzle'],['Zagan Varminter .22-250','G','1-4','eme','bolt'],['Gandhare .577/450','G','7-9','sun','break']
+].map(a=>({n:a[0],t:a[1],r:a[2],k:a[3],a:a[4]}));
+const WIKI_OV={hirschfelden:'Hirschfelden Hunting Reserve',laytonlake:'Layton Lake District',medvedtaiga:'Medved-Taiga National Park',cuatrocolinas:'Cuatro Colinas Game Reserve',teawaroa:'Te Awaroa National Park',mississippiacres:'Mississippi Acres Preserve',emeraldcoastaustralia:'Emerald Coast',sundarpatannepal:'Sundarpatan',whitlockmodel863030:'Whitlock Model 86',coachmatelever4570:'Coachmate Lever .45-70',davani4010mm:'10mm Davani',rcuomo243:'.243 R. Cuomo',rolleston45colt:'.45 Rolleston',houyirecurve:'Houyi Recurve Bow',crosspointcb165:'Crosspoint CB-165',grelckdrilling:'Grelck Drilling Rifle',vasquezcyclone45luft:'Vasquez Cyclone .45',millermodel189110g:'Miller Model 1891',strandberg10sa:'Strandberg 10SA Executive',arzyna300mag:'Arzyna .300 Mag Tactical',jernberg4570contender:'Jernberg Superior',kotercb65:'Koter CB-65 Bow',bearclawcb60:'Bearclaw Lite CB-60',razorbackcb60:'Razorback Lite CB-60',focoso357:'Focoso 357',gandhare577450:'Gandhare Rifle'};
+const I18N={
+  de:{sub:'Challenge-Rad',nw:'Challenge-Rad',na:'DLCs & Waffen',ni:'Eigene Bilder',sr:'Revier drehen',sw:(a,b)=>`Waffe ${a} von ${b} drehen`,rc:c=>`Klasse ${c} ersetzen`,ss:'Zusatz-Slot drehen',sc:'Challenge drehen',nr:'Neue Runde',qa:'Alles auswürfeln',st:'Stopp',wc:'Waffen',hc:'Handicap',dh:'Rad ziehen, zurückdrehen oder Pfeiltasten nutzen',rw:'Zurück',fw:'Vor',sp:['Revier','Waffen','Klassen','Zusatz','Challenge'],lh:'Aktuelles Loadout',em:'Drehe das Rad, um dein Revier, deine Waffen und deine Challenge zu würfeln.',cl:'Tierklassen',ok:'Abgedeckt',no:'Fehlt',un:c=>`Keine aktive Waffe deckt Klasse ${c} ab.`,rf:o=>`Ersetzt: ${o}`,sd:'Zusatz-Slot',ch:'Auftrag',cp:'Du darfst das Revier erst verlassen, wenn du',hp:'Handicap',pc:'Tierruf',cy:'Kopieren',cd:'Kopiert',cs:'Kl.',fl:'Leittier',ty:{G:'Gewehr',S:'Schrotflinte',H:'Handwaffe',B:'Bogen',A:'Armbrust'},bm:{f:'Mischwald',t:'Taiga & Tundra',s:'Savanne',m:'Hochgebirge',c:'Küste',d:'Hügelland',w:'Sumpf & Bayou'},an:{red_deer:'Rothirsch',whitetail:'Weißwedelhirsch',brown_bear:'Braunbär / Grizzly',lion:'Löwe',elk:'Wapiti',wolf:'Iberischer Wolf',bobcat:'Rotluchs',alligator:'Alligator',waterfowl:'Auerhahn & Gänse',moose:'Elch',crocodile:'Leistenkrokodil',tiger:'Bengalischer Tiger',custom:'Jagdhorn'},at:'Reviere & DLC-Waffenpakete',ad:'Nur aktive Inhalte landen auf dem Rad.',pa:'Alle',pb:'Basisspiel',pd:'Standard',fa:'Alle',fr:'Reviere',fp:'Waffenpakete',bg:'Basisspiel',on:'Aktiv',of:'Aus',cr:'Eigenes Revier hinzufügen',cn:'Name',cc:'Klassen (z.B. 1-8)',cb:'Hinzufügen',ir:'Bereich wie 1-8 angeben.',it:'Originalbilder (Wiki + Upload + URL)',id:'Versucht automatisch Wiki-Bilder zu laden. Eigene Dateien/URLs überschreiben jede Karte dauerhaft.',wf:'Wiki-Bilder laden',wfg:(a,b)=>`Lädt ${a}/${b}…`,wr:'Cache leeren',dz:'Bilder hier ablegen (Mehrfachauswahl)',dh2:'Dateiname = Name der Waffe oder des Reviers.',cf:'Dateien wählen',ca:'Eigene löschen',up:'Bild',src:{c:'Eigenes',w:'Wiki',d:'Standard'},ms:(o,b)=>`${o} zugeordnet`+(b.length?` · offen: ${b.join(', ')}`:''),Z:['3 Diamant-Trophäen erlegt hast','5 Gold-Trophäen oder besser erlegt hast','jede Tierart des Reviers mindestens 1× erlegt hast','je 1 Bronze, Silber, Gold und Diamant erlegt hast','1 Great One erlegt hast (sonst: 5 Gold)','10 Kopfschüsse getroffen hast','5 Tiere über 150 m erlegt hast','3 Tiere über 250 m erlegt hast','1 Tier über 350 m erlegt hast','mit jeder Waffe 2 Tiere erlegt hast','1 Tier der höchsten Klasse erlegt hast','je Klasse des Reviers 1 Tier erlegt hast','25 Tiere insgesamt erlegt hast','10 Weibchen erlegt hast','3 seltene Fellvarianten erlegt hast','1 superseltene Fellvariante erlegt hast','5 Tierarten in 60 Minuten erlegt hast','10 Treffer in Folge ohne Fehlschuss hast','3 Tiere mit je 1 Schuss ohne Nachsuche hast','5 Tiere mit Bogen/Armbrust erlegt hast','1 Tier mit der Zusatzwaffe erlegt hast','2 Doppelabschüsse (30 Sek.) geschafft hast','5 Tiere per Lockruf erlegt hast','8 Tiere nachts erlegt hast','mit jeder Waffe eine andere Klasse erlegt hast','je 1 Tier der 3 höchsten Klassen erlegt hast','5 Fährten bis zum Tier verfolgt hast','3 Tiere über 100 m mit der schwächsten Waffe hast'],H:['Ohne Fernglas','Kein Schnellreisen','Nur zu Fuß','Ohne Lockrufer','Ohne Duftstoffe','Nur Pirsch (keine Stände/Zelte)','Nur Ansitz','Ohne Zielfernrohr','Kleinste Vergrößerung','Nur nachts','Nur Regen/Nebel','Nur Dämmerung','Immer geduckt','1 Schuss pro Tier','1 Munitionspackung je Waffe','Nur Herz-Lunge','Waffen in Würfel-Reihenfolge','Wechsel erst nach Abschuss','Keine Karte öffnen','Tiere nie markieren','Erst per Fernglas ansprechen','Zeitlimit: 60 Min.','Zeitlimit: 2 Std.']},
+  en:{sub:'Challenge Wheel',nw:'Wheel',na:'DLCs & Armory',ni:'Images',sr:'Spin Reserve',sw:(a,b)=>`Spin Weapon ${a} of ${b}`,rc:c=>`Replace for Class ${c}`,ss:'Spin Sidearm',sc:'Spin Challenge',nr:'New Round',qa:'Roll All',st:'Stop',wc:'Weapons',hc:'Handicap',dh:'Drag wheel back & forth or use arrow keys',rw:'Back',fw:'Next',sp:['Reserve','Weapons','Classes','Sidearm','Challenge'],lh:'Current Loadout',em:'Spin the wheel to roll your reserve, weapons, and challenge.',cl:'Animal Classes',ok:'Covered',no:'Missing',un:c=>`No enabled weapon covers class ${c}.`,rf:o=>`Replaced: ${o}`,sd:'Sidearm',ch:'Objective',cp:'You may leave the reserve once you have',hp:'Handicap',pc:'Animal call',cy:'Copy',cd:'Copied',cs:'Cls',fl:'Flagship',ty:{G:'Rifle',S:'Shotgun',H:'Handgun',B:'Bow',A:'Crossbow'},bm:{f:'Forest',t:'Taiga & Tundra',s:'Savanna',m:'Alpine',c:'Coast',d:'Highlands',w:'Wetland'},an:{red_deer:'Red Deer',whitetail:'Whitetail Deer',brown_bear:'Brown Bear',lion:'Lion',elk:'Elk',wolf:'Iberian Wolf',bobcat:'Bobcat',alligator:'Alligator',waterfowl:'Waterfowl',moose:'Moose',crocodile:'Crocodile',tiger:'Bengal Tiger',custom:'Hunting Horn'},at:'Reserves & DLC Weapon Packs',ad:'Only active items enter the wheel pool.',pa:'All',pb:'Base',pd:'Default',fa:'All',fr:'Reserves',fp:'Packs',bg:'Base Game',on:'Active',of:'Off',cr:'Add Custom Reserve',cn:'Name',cc:'Classes (e.g. 1-8)',cb:'Add',ir:'Use a range like 1-8.',it:'Original Images (Wiki + Upload + URL)',id:'Automatically queries Wiki thumbnails with fallback art. Upload files or URLs to override permanently.',wf:'Fetch Wiki Images',wfg:(a,b)=>`Loading ${a}/${b}…`,wr:'Clear Cache',dz:'Drop images here (multi-file)',dh2:'Filename = weapon or reserve name.',cf:'Choose Files',ca:'Clear Custom',up:'File',src:{c:'Custom',w:'Wiki',d:'Default'},ms:(o,b)=>`${o} matched`+(b.length?` · unmatched: ${b.join(', ')}`:''),Z:['harvested 3 Diamond trophies','harvested 5 Gold trophies or better','harvested every species at least once','got 1 Bronze, Silver, Gold and Diamond','harvested 1 Great One (else: 5 Gold)','landed 10 headshots','harvested 5 animals over 150 m','harvested 3 animals over 250 m','harvested 1 animal over 350 m','harvested 2 animals per rolled weapon','harvested 1 top-class animal','harvested 1 animal per class','harvested 25 animals total','harvested 10 females','harvested 3 rare furs','harvested 1 super-rare fur','harvested 5 species in 60 min','hit 10 shots without missing','harvested 3 one-shot zero-track kills','harvested 5 bow/crossbow kills','harvested 1 sidearm kill','scored 2 double-kills (30 s)','lured & harvested 5 via callers','harvested 8 animals at night','got a different class per weapon','harvested 1 from each top-3 class','tracked 5 footprints to harvest','got 3 kills over 100 m with weakest gun'],H:['No binoculars','No fast travel','On foot only','No callers','No scents','Stalking only','Stands only','No scopes','Lowest magnification','Night only','Rain or fog only','Dawn/dusk only','Crouch only','One shot per animal','1 ammo pack per gun','Heart-lung only','Strict roll order','Switch only after kill','No map','Never spot animals','Spot before shooting','Limit: 60 min','Limit: 2 hours']},
+  fr:{sub:'Roue de Défi',nw:'Roue',na:'DLC & Armes',ni:'Images',sr:'Tourner : Réserve',sw:(a,b)=>`Arme ${a} sur ${b}`,rc:c=>`Remplacer classe ${c}`,ss:'Arme bonus',sc:'Tourner : Défi',nr:'Nouvelle Manche',qa:'Tout Lancer',st:'Stop',wc:'Armes',hc:'Handicap',dh:'Faites glisser la roue ou utilisez les flèches',rw:'Reculer',fw:'Avancer',sp:['Réserve','Armes','Classes','Bonus','Défi'],lh:'Équipement',em:'Lancez la roue pour tirer votre défi.',cl:'Classes',ok:'Couverte',no:'Manque',un:c=>`Aucune arme active ne couvre la classe ${c}.`,rf:o=>`Remplace : ${o}`,sd:'Bonus',ch:'Objectif',cp:'Quittez la réserve après avoir',hp:'Handicap',pc:'Cri animal',cy:'Copier',cd:'Copié',cs:'Cl.',fl:'Emblème',ty:{G:'Carabine',S:'Fusil',H:'Arme de poing',B:'Arc',A:'Arbalète'},bm:{f:'Forêt',t:'Taïga',s:'Savane',m:'Montagne',c:'Côte',d:'Plateaux',w:'Marais'},an:{red_deer:'Cerf élaphe',whitetail:'Cerf de Virginie',brown_bear:'Ours brun',lion:'Lion',elk:'Wapiti',wolf:'Loup',bobcat:'Lynx roux',alligator:'Alligator',waterfowl:'Oies',moose:'Élan',crocodile:'Crocodile',tiger:'Tigre',custom:'Cor'},at:'Réserves & Packs DLC',ad:'Seuls les contenus actifs entrent dans la roue.',pa:'Tous',pb:'Base',pd:'Défaut',fa:'Tous',fr:'Réserves',fp:'Packs',bg:'Jeu de base',on:'Actif',of:'Off',cr:'Ajouter une réserve',cn:'Nom',cc:'Classes (ex. 1-8)',cb:'Ajouter',ir:'Format attendu : 1-8.',it:'Images originales (Wiki + Import)',id:'Charge automatiquement les aperçus du Wiki avec repli visuel et import local.',wf:'Charger Wiki',wfg:(a,b)=>`${a}/${b}…`,wr:'Vider cache',dz:'Déposez vos images ici',dh2:'Nom du fichier = arme ou réserve.',cf:'Fichiers',ca:'Effacer',up:'Image',src:{c:'Perso',w:'Wiki',d:'Défaut'},ms:(o,b)=>`${o} associées`+(b.length?` · ignorées : ${b.join(', ')}`:''),Z:['abattu 3 Diamants','abattu 5 Or ou mieux','abattu chaque espèce 1×','obtenu Bronze, Argent, Or et Diamant','abattu 1 Great One (sinon 5 Or)','réussi 10 tirs tête','abattu 5 animaux > 150 m','abattu 3 animaux > 250 m','abattu 1 animal > 350 m','abattu 2 animaux par arme','abattu 1 animal classe max','abattu 1 animal par classe','abattu 25 animaux','abattu 10 femelles','abattu 3 pelages rares','abattu 1 super rare','abattu 5 espèces en 60 min','réussi 10 tirs sans rater','abattu 3 one-shots sans pistage','abattu 5 à l’arc/arbalète','abattu 1 à l’arme bonus','réussi 2 doublés (30 s)','abattu 5 à l’appeau','abattu 8 la nuit','une classe différente par arme','1 animal des 3 plus hautes classes','pisté 5 animaux','3 tirs > 100 m arme la plus faible'],H:['Sans jumelles','Pas de voyage rapide','À pied','Sans appeaux','Sans attractifs','Approche uniquement','Affût uniquement','Sans lunette','Zoom minimal','Nuit uniquement','Pluie/brouillard','Aube/crépuscule','Accroupi','1 tir par animal','1 pack munitions/arme','Cœur-poumons','Ordre strict','Changer après tir','Sans carte','Ne pas marquer','Jumelles avant tir','Limite : 60 min','Limite : 2 h']},
+  es:{sub:'Ruleta de Desafíos',nw:'Ruleta',na:'DLCs y Armas',ni:'Imágenes',sr:'Girar Reserva',sw:(a,b)=>`Arma ${a} de ${b}`,rc:c=>`Reemplazar clase ${c}`,ss:'Arma extra',sc:'Girar Desafío',nr:'Nueva Ronda',qa:'Girar Todo',st:'Parar',wc:'Armas',hc:'Hándicap',dh:'Arrastra la ruleta adelante o atrás o usa las flechas',rw:'Atrás',fw:'Adelante',sp:['Reserva','Armas','Clases','Extra','Desafío'],lh:'Equipo Actual',em:'Gira la ruleta para crear tu desafío.',cl:'Clases',ok:'Cubierta',no:'Falta',un:c=>`Ninguna arma activa cubre la clase ${c}.`,rf:o=>`Reemplaza: ${o}`,sd:'Extra',ch:'Misión',cp:'Sal de la reserva tras haber',hp:'Hándicap',pc:'Llamada',cy:'Copiar',cd:'Copiado',cs:'Cl.',fl:'Clave',ty:{G:'Rifle',S:'Escopeta',H:'Pistola',B:'Arco',A:'Ballesta'},bm:{f:'Bosque',t:'Taiga',s:'Sabana',m:'Montaña',c:'Costa',d:'Sierras',w:'Pantano'},an:{red_deer:'Ciervo rojo',whitetail:'Cola blanca',brown_bear:'Oso pardo',lion:'León',elk:'Wapití',wolf:'Lobo',bobcat:'Lince rojo',alligator:'Caimán',waterfowl:'Gansos',moose:'Alce',crocodile:'Cocodrilo',tiger:'Tigre',custom:'Cuerno'},at:'Reservas y Paquetes DLC',ad:'Solo el contenido activo entra en la ruleta.',pa:'Todo',pb:'Base',pd:'Defecto',fa:'Todo',fr:'Reservas',fp:'Paquetes',bg:'Juego base',on:'Activo',of:'No',cr:'Añadir reserva',cn:'Nombre',cc:'Clases (ej. 1-8)',cb:'Añadir',ir:'Usa un rango como 1-8.',it:'Imágenes originales (Wiki + Subida)',id:'Consulta automáticamente miniaturas de la Wiki con respaldo visual e importación local.',wf:'Cargar Wiki',wfg:(a,b)=>`${a}/${b}…`,wr:'Limpiar caché',dz:'Suelta imágenes aquí',dh2:'Nombre de archivo = arma o reserva.',cf:'Archivos',ca:'Borrar',up:'Subir',src:{c:'Propia',w:'Wiki',d:'Base'},ms:(o,b)=>`${o} asignadas`+(b.length?` · sin pareja: ${b.join(', ')}`:''),Z:['abatido 3 Diamantes','abatido 5 Oro o mejor','abatido cada especie 1×','logrado Bronce, Plata, Oro y Diamante','abatido 1 Great One (o 5 Oro)','hecho 10 tiros a la cabeza','abatido 5 > 150 m','abatido 3 > 250 m','abatido 1 > 350 m','abatido 2 por arma','abatido 1 de clase máxima','abatido 1 por clase','abatido 25 animales','abatido 10 hembras','abatido 3 pelajes raros','abatido 1 súper raro','abatido 5 especies en 60 min','10 tiros seguidos sin fallar','3 tiros únicos sin rastreo','5 con arco/ballesta','1 con arma extra','2 dobletes (30 s)','5 con reclamo','8 de noche','una clase distinta por arma','1 de las 3 clases más altas','rastreado 5 huellas','3 > 100 m arma más débil'],H:['Sin prismáticos','Sin viaje rápido','A pie','Sin reclamos','Sin olores','Solo rececho','Solo espera','Sin mira','Zoom mínimo','Solo noche','Lluvia/niebla','Amanecer/atardecer','Agachado','1 tiro por animal','1 caja de munición','Corazón-pulmón','Orden exacto','Cambiar tras captura','Sin mapa','No marcar','Prismáticos antes','Límite: 60 min','Límite: 2 h']}
+};
+/* SVG Fallbacks */
+const WS={G:`<path d='M10 66L44 59L62 61V72H46L36 86H18Z'/><rect x='61' y='57' width='44' height='12' rx='2'/><rect x='105' y='60' width='82' height='4.5' rx='1'/><rect x='64' y='42' width='46' height='8' rx='4'/><rect x='70' y='50' width='4' height='7'/><rect x='97' y='50' width='4' height='7'/>`,S:`<path d='M10 68L48 60H64V72H46L32 88H15Z'/><rect x='64' y='55' width='36' height='15' rx='2'/><rect x='100' y='56' width='88' height='5.5'/><rect x='100' y='63' width='82' height='5' opacity='.75'/>`,H:`<path d='M54 58L70 57L64 89H42C41 75 48 67 54 58Z'/><rect x='66' y='42' width='42' height='18' rx='2'/><rect x='108' y='42' width='52' height='9' rx='1'/>`,B:`<path d='M80 14Q146 60 80 106' fill='none' stroke-width='5.5'/><line x1='80' y1='14' x2='80' y2='106' stroke-width='2'/><line x1='34' y1='60' x2='160' y2='60' stroke-width='2.8'/><path d='M166 60L152 53V67Z'/>`,A:`<path d='M18 66L138 56V66L18 76Z'/><path d='M118 22Q166 60 118 98' fill='none' stroke-width='5.5'/><line x1='118' y1='22' x2='118' y2='98' stroke-width='1.8'/><line x1='138' y1='60' x2='174' y2='60' stroke-width='2.6'/>`};
+const MS={f:['#6f9f7b','#2d5738','#183220'],t:['#8ea6ba','#dbe5ec','#233c36'],s:['#e69e4a','#ad7a35','#3a2a12'],m:['#7c98b3','#556778','#293a2e'],c:['#69a7c7','#2c6f94','#173c52'],d:['#df8f4f','#a55f32','#2e472a'],w:['#89ad98','#3d6651','#1d3627']};
+const wsvg=t=>du(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><defs><radialGradient id='g' cx='.5' cy='.4' r='.75'><stop offset='0' stop-color='${TC[t]}' stop-opacity='.45'/><stop offset='1' stop-color='#0e120f'/></radialGradient></defs><rect width='200' height='120' fill='url(#g)'/><g fill='#ece7dc' stroke='#ece7dc'>${WS[t]||WS.G}</g><rect y='116' width='200' height='4' fill='${TC[t]}'/></svg>`);
+const msvg=b=>{const c=MS[b]||MS.f;return du(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='${c[0]}'/><stop offset='1' stop-color='${c[1]}'/></linearGradient></defs><rect width='200' height='120' fill='url(#s)'/><path d='M0 84L42 46L78 72L118 32L164 74L200 58V120H0Z' fill='${c[2]}' opacity='.85'/><path d='M0 98Q55 82 115 96T200 92V120H0Z' fill='#111' opacity='.35'/></svg>`)};
+const csvg=()=>du(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'><rect width='160' height='120' fill='#211e15'/><g fill='none' stroke='#d4a24c' stroke-width='4'><circle cx='80' cy='60' r='36' opacity='.45'/><circle cx='80' cy='60' r='22'/></g><circle cx='80' cy='60' r='8' fill='#d4a24c'/></svg>`);
+/* Procedural Audio */
+const SND=(()=>{let ctx,nb,m=false;const gC=()=>{if(m)return null;if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx};const gN=c=>{if(nb)return nb;nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.06*(Math.random()*2-1))/1.06;d[i]=l*2.4}return nb};return{
+  setMute(v){m=v},
+  tick(sp=.5,dir=1){const c=gC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();const f=dir>=0?780+sp*500:540+sp*260;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.32,t+.032);g.gain.setValueAtTime(.05+sp*.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.038);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.04)},
+  lock(k='w'){const c=gC();if(!c)return;const t=c.currentTime,ns=k==='ch'?[293.6,440,587.3,740]:[392,493.9,587.3];ns.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i?'sine':'triangle';const s=t+i*.045;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(.06,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+(k==='ch'?1:.55));o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+1.05)})},
+  bolt(){const c=gC();if(!c)return;const t=c.currentTime;[[0,1350,.14],[.085,860,.18],[.21,1080,.19],[.29,1620,.14]].forEach(([dt,f,v])=>{const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();n.buffer=gN(c);bp.type='bandpass';bp.frequency.setValueAtTime(f,t+dt);bp.Q.setValueAtTime(3.2,t+dt);g.gain.setValueAtTime(v,t+dt);g.gain.exponentialRampToValueAtTime(.001,t+dt+.042);n.connect(bp);bp.connect(g);g.connect(c.destination);n.start(t+dt);n.stop(t+dt+.05)})},
+  call(id){const c=gC();if(!c)return;const t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type=(id==='wolf')?'triangle':'sawtooth';f.type=(id==='lion'||id==='tiger'||id==='brown_bear'||id==='alligator'||id==='crocodile')?'lowpass':'bandpass';
+    if(id==='elk'||id==='red_deer'){const e=id==='elk';o.frequency.setValueAtTime(e?240:115,t);o.frequency.exponentialRampToValueAtTime(e?1150:225,t+.38);o.frequency.exponentialRampToValueAtTime(e?360:95,t+1.45);f.frequency.setValueAtTime(e?1400:520,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.17,t+.16);g.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.55)}
+    else if(id==='wolf'){o.frequency.setValueAtTime(280,t);o.frequency.exponentialRampToValueAtTime(520,t+.38);o.frequency.exponentialRampToValueAtTime(340,t+1.8);f.frequency.setValueAtTime(1100,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.16,t+.32);g.gain.exponentialRampToValueAtTime(.001,t+1.85);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.9)}
+    else if(id==='waterfowl'){[0,.27].forEach((d,i)=>{const a=c.createOscillator(),b=c.createBiquadFilter(),h=c.createGain();a.type='sawtooth';a.frequency.setValueAtTime(i?355:410,t+d);a.frequency.exponentialRampToValueAtTime(i?310:520,t+d+.17);b.type='bandpass';b.frequency.setValueAtTime(860,t+d);h.gain.setValueAtTime(.001,t+d);h.gain.linearRampToValueAtTime(.13,t+d+.02);h.gain.exponentialRampToValueAtTime(.001,t+d+.2);a.connect(b);b.connect(h);h.connect(c.destination);a.start(t+d);a.stop(t+d+.22)})}
+    else if(id==='bobcat'){o.frequency.setValueAtTime(640,t);o.frequency.exponentialRampToValueAtTime(1020,t+.18);o.frequency.exponentialRampToValueAtTime(490,t+.56);f.frequency.setValueAtTime(1400,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.14,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.64)}
+    else if(id==='custom'){[293.6,370,440].forEach((fr,i)=>{const a=c.createOscillator(),b=c.createBiquadFilter(),h=c.createGain();a.type='sawtooth';a.frequency.setValueAtTime(fr,t+i*.19);b.type='lowpass';b.frequency.setValueAtTime(980,t+i*.19);h.gain.setValueAtTime(.001,t+i*.19);h.gain.linearRampToValueAtTime(.11,t+i*.19+.04);h.gain.exponentialRampToValueAtTime(.001,t+i*.19+(i===2?.55:.2));a.connect(b);b.connect(h);h.connect(c.destination);a.start(t+i*.19);a.stop(t+i*.19+.6)})}
+    else{const bf=id==='tiger'?135:id==='lion'?95:id==='brown_bear'?78:id==='moose'?112:id==='whitetail'?168:54;o.frequency.setValueAtTime(bf,t);o.frequency.exponentialRampToValueAtTime(bf*.62,t+.95);f.frequency.setValueAtTime(id==='tiger'?760:id==='lion'?540:320,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.22,t+.14);g.gain.exponentialRampToValueAtTime(.001,t+1.1);o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.15)}
+  }
+}})();
+/* IndexedDB + Wiki Cache */
+const idb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('hcw_img_sf',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}catch(e){no()}});
+let IM={},WIKI={},view='wheel',cfg={lang:'de',theme:'dark',off:[...DEF_OFF],cu:[],wc:4,hc:true,muted:false},run={r:null,w:[],rep:{},ri:[],sk:[],x:null,c:null,h:''},busy=false,autoRun=false,abortA=false,wikiBusy=false,wikiProg='',filterD='all',qD='',filterI='all',qI='',hoverW=null;
+const lsLoad=()=>{try{const j=JSON.parse(localStorage.getItem('hcw_sf_v1')||'null');if(j)cfg={...cfg,...j};WIKI=JSON.parse(localStorage.getItem('hcw_wiki_sf')||'{}')}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem('hcw_sf_v1',JSON.stringify(cfg));localStorage.setItem('hcw_wiki_sf',JSON.stringify(WIKI))}catch(e){}};
+const loadIm=async()=>{try{const d=await idb(),s=d.transaction('i').objectStore('i');const ks=await new Promise(ok=>{const q=s.getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])});const vs=await new Promise(ok=>{const q=s.getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])});ks.forEach((k,i)=>{const v=vs[i];IM[k]=v instanceof Blob?URL.createObjectURL(v):String(v)})}catch(e){}};
+const allR=()=>[...M0,...cfg.cu];
+const actR=()=>allR().filter(r=>!r.k||!cfg.off.includes(r.k));
+const actW=()=>W.filter(w=>!w.k||!cfg.off.includes(w.k));
+const imgFor=it=>{if(it.kind==='ch')return{u:csvg(),s:'d'};const k=slug(it.d.n);if(IM[k])return{u:IM[k],s:'c'};if(WIKI[k]?.u)return{u:WIKI[k].u,s:'w'};return{u:it.kind==='r'?msvg(it.d.b):wsvg(it.d.t),s:'d'}};
+const fbFor=it=>it.kind==='r'?msvg(it.d.b):it.kind==='w'?wsvg(it.d.t):csvg();
+async function fetchWiki(){if(wikiBusy)return;wikiBusy=true;const names=[...new Set([...allR().map(r=>r.n),...W.map(w=>w.n)])];const todo=names.filter(n=>!WIKI[slug(n)]||(!WIKI[slug(n)].u&&Date.now()-WIKI[slug(n)].t>3*864e5));let dn=names.length-todo.length;for(let i=0;i<todo.length;i+=18){const ch=todo.slice(i,i+18);const map=new Map(),ts=[];ch.forEach(n=>{const t=WIKI_OV[slug(n)]||n;if(!map.has(t)){map.set(t,[]);ts.push(t)}map.get(t).push(slug(n))});try{const p=new URLSearchParams({action:'query',origin:'*',format:'json',redirects:'1',prop:'pageimages',piprop:'thumbnail|original',pithumbsize:'560',titles:ts.join('|')});const res=await fetch('https://thehuntercotw.fandom.com/api.php?'+p);const j=await res.json();const rv=new Map();(j.query?.normalized||[]).forEach(x=>rv.set(x.to,x.from));(j.query?.redirects||[]).forEach(x=>rv.set(x.to,rv.get(x.from)||x.from));const hit=new Set();Object.values(j.query?.pages||{}).forEach(pg=>{if(!pg||pg.missing||!pg.title)return;const u=pg.thumbnail?.source||pg.original?.source||null;let lk=pg.title;const cs=[lk];for(let g=0;g<4&&rv.has(lk);g++){lk=rv.get(lk);cs.push(lk)}cs.forEach(c=>{const sls=map.get(c);if(sls)sls.forEach(s=>{WIKI[s]={u,t:Date.now()};hit.add(s)})})});ch.forEach(n=>{if(!hit.has(slug(n)))WIKI[slug(n)]={u:null,t:Date.now()}})}catch(e){ch.forEach(n=>{if(!WIKI[slug(n)]?.u)WIKI[slug(n)]={u:null,t:Date.now()}})}dn+=ch.length;wikiProg=I18N[cfg.lang].wfg(dn,names.length);lsSave();if(view==='images')render()}wikiBusy=false;wikiProg='';render()}
+/* Smart Replacement Logic */
+const uncOf=()=>{if(!run.r)return[];const rc=clsOf(run.r.c),cov=new Set();run.w.forEach(w=>rc.forEach(c=>{if(covW(w,c))cov.add(c)}));return rc.filter(c=>!cov.has(c)&&!run.sk.includes(c))};
+const poolOf=()=>actW().filter(w=>!run.w.includes(w)&&run.x!==w);
+const bestRepIdx=(ws,rc,tc,cand,used)=>{let bi=0,bs=1e9;ws.forEach((w,i)=>{const ot=ws.filter((_,j)=>j!==i),co=new Set();ot.forEach(x=>rc.forEach(c=>{if(covW(x,c))co.add(c)}));const brk=rc.filter(c=>covW(w,c)&&!co.has(c));const fix=cand.some(x=>covW(x,tc)&&brk.every(b=>covW(x,b)));const sc=(used.includes(i)?1000:0)+(fix?brk.length*.25:brk.length*10)*100+clsOf(w.r).length;if(sc<bs){bs=sc;bi=i}});return bi};
+/* Smooth 3D Carousel Engine */
+const SP=160,RAD=320;let wItems=[],wEls=[],wOff=0,wVel=0,wLastIdx=0,wRaf=null,wDrag=false,wWrap=true,wPX=0,wPT=0,wKick=0,wWin=-1;
+const posW=()=>{const len=wItems.length,tot=len*SP;wEls.forEach((el,i)=>{if(!el)return;let dx=i*SP-wOff;if(wWrap&&len>4){if(dx>tot/2)dx-=tot;if(dx<-tot/2)dx+=tot}const t=dx/RAD;if(Math.abs(t)>1.48){el.style.visibility='hidden';return}el.style.visibility='visible';el.style.transform=`translate3d(${(RAD*Math.sin(t)).toFixed(1)}px,0,${(RAD*(Math.cos(t)-1)).toFixed(1)}px) rotateY(${(t*.92).toFixed(4)}rad) scale(${(.88+.14*Math.max(0,Math.cos(t))).toFixed(3)})`;el.style.opacity=Math.max(.22,Math.cos(t)**1.15).toFixed(3);el.style.zIndex=Math.round(100-Math.abs(t)*50)});const nd=document.getElementById('needle');if(nd){wKick*=.82;nd.style.transform=`translateX(-50%) rotate(${wKick.toFixed(1)}deg)`}};
+const tickChk=(n,o,v)=>{const idx=Math.round(n/SP);if(idx!==wLastIdx){const d=n>=o?1:-1;wLastIdx=idx;wKick=d*Math.min(17,6+Math.abs(v)/220);SND.tick(Math.min(1,Math.abs(v)/2500),d)}};
+const stopW=()=>{if(wRaf){cancelAnimationFrame(wRaf);wRaf=null}};
+const inertia=()=>{stopW();let lt=performance.now();const step=n=>{const dt=Math.min(.05,Math.max(.001,(n-lt)/1000));lt=n;if(!wDrag){const prev=wOff,tot=wItems.length*SP;wVel*=Math.pow(.09,dt);let nx=wOff+wVel*dt;if(wWrap)nx=((nx%tot)+tot)%tot;else{const mx=Math.max(0,(wItems.length-1)*SP);if(nx<0){nx+=(0-nx)*Math.min(1,dt*14);wVel*=.6}if(nx>mx){nx+=(mx-nx)*Math.min(1,dt*14);wVel*=.6}}if(Math.abs(wVel)<42){const tg=Math.round(nx/SP)*SP;nx+=(tg-nx)*Math.min(1,dt*12);if(Math.abs(tg-nx)<.8&&Math.abs(wKick)<.4){wOff=wWrap?((tg%tot)+tot)%tot:Math.max(0,Math.min((wItems.length-1)*SP,tg));posW();wRaf=null;return}}wOff=nx;tickChk(nx,prev,wVel)}posW();wRaf=requestAnimationFrame(step)};wRaf=requestAnimationFrame(step)};
+const cardHtml=(it,i)=>{const t=I18N[cfg.lang],im=imgFor(it),fb=fbFor(it),tc=it.kind==='w'?TC[it.d.t]:'#d4a24c',ti=it.kind==='ch'?it.text:it.d.n,sb=it.kind==='ch'?'':`${t.cs} ${it.d.r||it.d.c}`.replace('-','–');return `<div class="wcard${i===wWin?' win':''}" style="--tc:${tc}"><div class="art${it.kind==='w'?' wpn':''}"><img src="${esc(im.u)}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}'"></div><div class="meta${it.kind==='ch'?' chl':''}"><b>${esc(ti)}</b>${sb?`<small>${esc(sb)}</small>`:''}</div></div>`};
+const mountTrack=()=>{const tr=document.getElementById('track');if(!tr)return;tr.innerHTML=wItems.map((it,i)=>cardHtml(it,i)).join('');wEls=[...tr.children];posW()};
+const setIdle=()=>{const p=actR();wWrap=true;wWin=-1;wItems=Array.from({length:14},(_,i)=>({kind:'r',d:p[i%p.length]}));wOff=6*SP;wLastIdx=6;mountTrack()};
+const spinTo=(strip,wi,dur=3500)=>new Promise(res=>{stopW();busy=true;wWrap=false;wWin=-1;wItems=strip;mountTrack();const s=2*SP,ex=wi*SP,pk=ex+(Math.random()-.5)*SP*.24+SP*.22,t0=performance.now();wOff=s;wLastIdx=2;let lo=s;const fn=n=>{const p=Math.min(1,(n-t0)/dur);let c=s;if(p<=.84){c=s+(pk-s)*(1-Math.pow(1-p/.84,3.8))}else{const u=(p-.84)/.16;c=pk+(ex-pk)*Math.min(1,1-Math.pow(1-u,2.4)*Math.cos(u*Math.PI*1.15))}tickChk(c,lo,(c-lo)*60);lo=c;wOff=c;posW();if(p<1)wRaf=requestAnimationFrame(fn);else{wOff=ex;wKick=0;wWin=wi;busy=false;wEls[wi]?.classList.add('win');posW();res()}};wRaf=requestAnimationFrame(fn)});
+const mkStrip=(pool,win,len=44,wi=34)=>Array.from({length:len},(_,i)=>i===wi?win:pool[Math.random()*pool.length|0]);
+const nextInfo=()=>{const t=I18N[cfg.lang];if(!run.r)return{lbl:t.sr,st:0,rs:false};if(run.w.length<cfg.wc)return{lbl:t.sw(run.w.length+1,cfg.wc),st:1,rs:false};const f=uncOf().find(c=>poolOf().some(w=>covW(w,c)));if(f!==undefined)return{lbl:t.rc(f),st:2,rs:false};if(!run.x)return{lbl:t.ss,st:3,rs:false};if(!run.c)return{lbl:t.sc,st:4,rs:false};return{lbl:t.nr,st:5,rs:true}};
+const reset=()=>{abortA=true;autoRun=false;run={r:null,w:[],rep:{},ri:[],sk:[],x:null,c:null,h:''};setIdle();render()};
+async function doStep(dur){if(busy)return false;const t=I18N[cfg.lang];if(!run.r){const p=actR();if(!p.length)return false;const w=p[Math.random()*p.length|0];await spinTo(mkStrip(p.map(d=>({kind:'r',d})),{kind:'r',d:w}),34,dur);SND.call(w.call);run.r=w;render();return true}if(run.w.length<cfg.wc){const p=poolOf();if(!p.length)return false;const w=p[Math.random()*p.length|0];await spinTo(mkStrip(p.map(d=>({kind:'w',d})),{kind:'w',d:w}),34,dur);SND.lock('w');run.w.push(w);render();return true}let u=uncOf();const rc=clsOf(run.r.c);while(u.length){const tc=u[0],p=poolOf(),cp=p.filter(w=>covW(w,tc));if(!cp.length){run.sk.push(tc);u=u.slice(1);continue}const ri=bestRepIdx(run.w,rc,tc,p,run.ri),old=run.w[ri],w=cp[Math.random()*cp.length|0];await spinTo(mkStrip((cp.length>=4?cp:p).map(d=>({kind:'w',d})),{kind:'w',d:w}),34,dur);SND.bolt();run.w[ri]=w;if(!run.ri.includes(ri))run.ri.push(ri);run.rep[ri]=old.n;render();return true}if(!run.x){const sp=poolOf().filter(w=>'HSBA'.includes(w.t));if(sp.length){const w=sp[Math.random()*sp.length|0];await spinTo(mkStrip(sp.map(d=>({kind:'w',d})),{kind:'w',d:w}),34,dur);SND.lock('w');run.x=w;render();return true}}if(!run.c){const w=t.Z[Math.random()*t.Z.length|0];await spinTo(mkStrip(t.Z.map(text=>({kind:'ch',text})),{kind:'ch',text:w}),34,dur);SND.lock('ch');run.c=w;run.h=cfg.hc?t.H[Math.random()*t.H.length|0]:'';render();return false}reset();return false}
+async function quickAll(){if(autoRun){abortA=true;autoRun=false;render();return}if(run.c)reset();abortA=false;autoRun=true;render();for(let i=0;i<18&&!abortA;i++){const more=await doStep(1250);if(!more||run.c)break;await new Promise(r=>setTimeout(r,380))}autoRun=false;abortA=false;render()}
+function copyLoadout(){const t=I18N[cfg.lang],L=['theHunter: Call of the Wild — Challenge'];if(run.r)L.push(`• ${t.sp[0]}: ${run.r.n} (${t.cs} ${run.r.c})`);run.w.forEach((w,i)=>L.push(`  ${i+1}. ${w.n} (${t.cs} ${w.r})${run.rep[i]?` [${t.rf(run.rep[i])}]`:''}`));if(run.x)L.push(`• ${t.sd}: ${run.x.n}`);if(run.c)L.push(`• ${t.ch}: ${t.cp} ${run.c}.`);if(run.h)L.push(`• ${t.hp}: ${run.h}`);navigator.clipboard?.writeText(L.join('\n'))}
+/* Render */
+function render(){
+  document.documentElement.classList.toggle('dark',cfg.theme==='dark');document.documentElement.lang=cfg.lang;SND.setMute(cfg.muted);
+  const t=I18N[cfg.lang];document.getElementById('subLbl').textContent=t.sub;document.getElementById('langSel').value=cfg.lang;
+  document.getElementById('muteBtn').textContent=cfg.muted?'🔇':'🔊';document.getElementById('themeBtn').textContent=cfg.theme==='dark'?'☀️':'🌙';
+  const navH=[['wheel',t.nw],['armory',t.na],['images',t.ni]].map(([k,l])=>`<button class="ntab${view===k?' act':''}" data-v="${k}">${esc(l)}</button>`).join('');
+  document.getElementById('dnav').innerHTML=navH;document.getElementById('mnav').innerHTML=navH.replace(/ntab/g,'');
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();if(view==='wheel'&&!wItems.length)setIdle()});
+  const app=document.getElementById('app');
+  if(view==='wheel'){
+    const ni=nextInfo();
+    const resCls=run.r?clsOf(run.r.c):[],cov=new Set();run.w.forEach(w=>resCls.forEach(c=>{if(covW(w,c))cov.add(c)}));
+    app.innerHTML=`<section class="stage">
+      <div class="stage-top">
+        <div class="steps">${t.sp.map((s,i)=>`${i?'<span class="td">·</span>':''}<span class="${i===ni.st?'cur':i<ni.st?'dn':'td'}">${i+1}. ${esc(s)}</span>`).join('')}</div>
+        <div class="opts"><label>${esc(t.wc)} <select id="wcSel" ${busy||autoRun?'disabled':''}>${[3,4,5,6,7,8].map(n=>`<option value="${n}"${n===cfg.wc?' selected':''}>${n}</option>`).join('')}</select></label><label><input id="hcChk" type="checkbox"${cfg.hc?' checked':''}> ${esc(t.hc)}</label></div>
+      </div>
+      <div class="rl-wrap">
+        <div class="rl" id="rl" tabindex="0"><div class="mk"></div><div class="needle" id="needle"><svg width="22" height="18" viewBox="0 0 22 18"><path d="M11 17L1 1H21Z" fill="#d4a24c" stroke="#0d120e" stroke-width="1.5"/></svg></div><div class="track" id="track"></div></div>
+        <div class="rl-nav"><button id="rwBtn">‹ ${esc(t.rw)}</button><span>${esc(t.dh)}</span><button id="fwBtn">${esc(t.fw)} ›</button></div>
+      </div>
+      <div class="actions">
+        <button class="btn-p" id="spinBtn" ${busy||autoRun?'disabled':''}>${esc(ni.lbl)}</button>
+        <button class="btn-s${autoRun?' stop':''}" id="qaBtn" ${busy&&!autoRun?'disabled':''}>${esc(autoRun?t.st:t.qa)}</button>
+      </div>
+    </section>
+    <section class="sec">
+      <div class="sec-h"><h2>${esc(t.lh)}</h2><div style="display:flex;gap:8px"><button class="btn-o" id="cpBtn">${esc(t.cy)}</button><button class="btn-o" id="rsBtn">${esc(t.nr)}</button></div></div>
+      ${(!run.r&&!run.w.length)?`<div class="empty">${esc(t.em)}</div>`:`
+        ${run.r?`<div class="res-box"><div class="res-img"><img src="${esc(imgFor({kind:'r',d:run.r}).u)}" alt="${esc(run.r.n)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${msvg(run.r.b)}'"></div><div>
+          <div class="res-top"><div><div class="mu">${esc(t.sp[0])} · ${esc(t.bm[run.r.b])}</div><h3>${esc(run.r.n)}</h3><div class="mu">${esc(t.fl)}: <b>${esc(t.an[run.r.call])}</b></div></div><button class="call-btn" id="callBtn">🔊 ${esc(t.pc)}</button></div>
+          <div class="kgrid">${[1,2,3,4,5,6,7,8,9].map(c=>{const inn=resCls.includes(c),ok=inn&&cov.has(c),sk=inn&&run.sk.includes(c),hl=hoverW&&covW(hoverW,c);return `<div class="kcell${inn?' in':''}${ok?' ok':sk?' sk':inn?' no':''}${hl?' hl':''}">${c}${ok?'<br>✓':inn&&!sk?'<br>✗':''}</div>`}).join('')}</div>
+          ${run.sk.length?`<p class="mu">${esc(t.un(run.sk.join(', ')))}</p>`:''}
+        </div></div>`:''}
+        ${run.w.length?`<div class="wgrid">${run.w.map((w,i)=>`<div class="lcard${run.rep[i]?' rep':''}" data-wi="${i}"><div class="art"><img src="${esc(imgFor({kind:'w',d:w}).u)}" alt="${esc(w.n)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${wsvg(w.t)}'"></div><div class="body" style="--tc:${TC[w.t]}"><b>${esc(w.n)}</b><small>${esc(t.ty[w.t])} · ${esc(t.cs)} ${w.r.replace('-','–')}</small>${run.rep[i]?`<div class="swp">⇄ ${esc(t.rf(run.rep[i]))}</div>`:''}</div></div>`).join('')}</div>`:''}
+        ${(run.x||run.c)?`<div class="mrow">${run.x?`<div class="lcard"><div class="art"><img src="${esc(imgFor({kind:'w',d:run.x}).u)}" alt="${esc(run.x.n)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${wsvg(run.x.t)}'"></div><div class="body" style="--tc:${TC[run.x.t]}"><small>${esc(t.sd)}</small><b>${esc(run.x.n)}</b></div></div>`:'<div></div>'}${run.c?`<div class="mcard"><div class="mu" style="color:var(--br);font-weight:700">${esc(t.ch)}</div><h3>${esc(t.cp)} ${esc(run.c)}.</h3>${run.h?`<p><strong>${esc(t.hp)}:</strong> ${esc(run.h)}</p>`:''}</div>`:''}</div>`:''}
+      `}
+    </section>`;
+    if(!wItems.length)setIdle();else mountTrack();
+    const rl=document.getElementById('rl');
+    rl.onpointerdown=e=>{if(busy)return;stopW();wDrag=true;wWin=-1;wPX=e.clientX;wPT=performance.now();wVel=0;rl.classList.add('drag');rl.setPointerCapture(e.pointerId)};
+    rl.onpointermove=e=>{if(!wDrag)return;const n=performance.now(),dt=Math.max(.001,(n-wPT)/1000),dx=e.clientX-wPX;wPX=e.clientX;wPT=n;const pr=wOff,d=-dx*1.18,tot=wItems.length*SP;let nx=pr+d;nx=wWrap?((nx%tot)+tot)%tot:Math.max(-SP*.4,Math.min((wItems.length-1)*SP+SP*.4,nx));wVel=wVel*.45+(d/dt)*.55;wOff=nx;tickChk(nx,pr,wVel);posW()};
+    rl.onpointerup=()=>{if(!wDrag)return;wDrag=false;rl.classList.remove('drag');inertia()};rl.onpointercancel=rl.onpointerup;
+    rl.onkeydown=e=>{if(busy)return;if(e.key==='ArrowLeft'){wVel=-SP*4.2;inertia()}if(e.key==='ArrowRight'){wVel=SP*4.2;inertia()}};
+    document.getElementById('rwBtn').onclick=()=>{if(!busy){wWin=-1;wVel=-SP*4.5;inertia()}};
+    document.getElementById('fwBtn').onclick=()=>{if(!busy){wWin=-1;wVel=SP*4.5;inertia()}};
+    document.getElementById('wcSel').onchange=e=>{cfg.wc=+e.target.value;lsSave();render()};
+    document.getElementById('hcChk').onchange=e=>{cfg.hc=e.target.checked;lsSave()};
+    document.getElementById('spinBtn').onclick=()=>ni.rs?reset():doStep();
+    document.getElementById('qaBtn').onclick=quickAll;
+    document.getElementById('rsBtn').onclick=reset;
+    document.getElementById('cpBtn').onclick=e=>{copyLoadout();e.target.textContent=t.cd;setTimeout(()=>e.target.textContent=t.cy,1500)};
+    const cb=document.getElementById('callBtn');if(cb)cb.onclick=()=>SND.call(run.r.call);
+    document.querySelectorAll('[data-wi]').forEach(el=>{el.onmouseenter=()=>{hoverW=run.w[+el.dataset.wi];render()};el.onmouseleave=()=>{hoverW=null;render()}});
+  }else if(view==='armory'){
+    const rs=allR().filter(r=>filterD!=='packs'&&(!qD||r.n.toLowerCase().includes(qD)));
+    const ps=PK.filter(p=>filterD!=='reserves'&&(!qD||p.n.toLowerCase().includes(qD)));
+    app.innerHTML=`<div class="sec-h"><div><h2>${esc(t.at)}</h2><span class="mu">${esc(t.ad)}</span></div><div style="display:flex;gap:6px"><button class="btn-o" id="pAll">${esc(t.pa)}</button><button class="btn-o" id="pBase">${esc(t.pb)}</button><button class="btn-o" id="pDef">${esc(t.pd)}</button></div></div>
+    <div class="toolbar"><div class="seg">${[['all',t.fa],['reserves',t.fr],['packs',t.fp]].map(([k,l])=>`<button class="${filterD===k?'act':''}" data-fd="${k}">${esc(l)}</button>`).join('')}</div><input class="srch" id="ds" value="${esc(qD)}" placeholder="…"></div>
+    ${rs.length?`<h3>${esc(t.fr)}</h3><div class="dgrid">${rs.map(r=>{const b=!r.k&&!r.cu,on=b||r.cu||!cfg.off.includes(r.k);return `<button class="dcard ${on?'on':'off'}" data-dk="${r.k}" data-cid="${r.cu?r.id:''}"><div><b>${esc(r.n)}</b><div class="mu fm">${esc(t.cs)} ${r.c.replace('-','–')} · ${esc(t.an[r.call])}</div><div class="mu">${b?esc(t.bg):r.cu?'✕':on?esc(t.on):esc(t.of)}</div></div><span class="chk">${on?'✓':''}</span></button>`}).join('')}</div>`:''}
+    ${ps.length?`<h3 style="margin-top:20px">${esc(t.fp)}</h3><div class="dgrid">${ps.map(p=>{const on=!cfg.off.includes(p.k),ws=W.filter(w=>w.k===p.k);return `<button class="dcard ${on?'on':'off'}" data-dk="${p.k}"><div><b>${esc(p.n)}</b><div class="mu">${ws.length} · ${on?esc(t.on):esc(t.of)}</div><div class="mu" style="margin-top:4px">${esc(ws.map(x=>x.n).join(' · '))}</div></div><span class="chk">${on?'✓':''}</span></button>`}).join('')}</div>`:''}
+    <form class="form-box" id="cf"><b>${esc(t.cr)}</b><div class="fgrid"><input id="cn" placeholder="${esc(t.cn)}"><input id="cc" value="1-8" placeholder="${esc(t.cc)}"><select id="cb">${Object.keys(t.bm).map(k=>`<option value="${k}">${esc(t.bm[k])}</option>`).join('')}</select><select id="ca">${Object.keys(t.an).map(k=>`<option value="${k}">${esc(t.an[k])}</option>`).join('')}</select><button class="btn-o ac" type="submit">${esc(t.cb)}</button></div><div class="mu" id="ce"></div></form>`;
+    document.getElementById('pAll').onclick=()=>{cfg.off=[];lsSave();reset()};
+    document.getElementById('pBase').onclick=()=>{cfg.off=[...M0.filter(r=>r.k).map(r=>r.k),...PK.map(p=>p.k)];lsSave();reset()};
+    document.getElementById('pDef').onclick=()=>{cfg.off=[...DEF_OFF];lsSave();reset()};
+    document.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{filterD=b.dataset.fd;render()});
+    document.getElementById('ds').oninput=e=>{qD=e.target.value.toLowerCase();render()};
+    document.querySelectorAll('[data-dk]').forEach(b=>b.onclick=()=>{if(b.dataset.cid){cfg.cu=cfg.cu.filter(x=>x.id!==b.dataset.cid);lsSave();render();return}const k=b.dataset.dk;if(!k)return;cfg.off=cfg.off.includes(k)?cfg.off.filter(x=>x!==k):[...cfg.off,k];lsSave();reset()});
+    document.getElementById('cf').onsubmit=e=>{e.preventDefault();const n=document.getElementById('cn').value.trim(),c=document.getElementById('cc').value.trim();if(!n||!/^[1-9]-[1-9]$/.test(c)||+c[0]>+c[2]){document.getElementById('ce').textContent=t.ir;return}cfg.cu.push({id:'cu'+Date.now(),n,c,k:'',b:document.getElementById('cb').value,call:document.getElementById('ca').value,cu:1});lsSave();render()};
+  }else{
+    const cat=[...allR().map(d=>({kind:'r',d})),...W.map(d=>({kind:'w',d}))];
+    const fil=cat.filter(it=>{const s=imgFor(it).s;if(filterI==='c'&&s==='d')return false;if(filterI==='m'&&s!=='d')return false;return!qI||it.d.n.toLowerCase().includes(qI)});
+    app.innerHTML=`<div class="sec-h"><div><h2>${esc(t.it)}</h2><span class="mu">${esc(t.id)}</span></div><div style="display:flex;gap:6px"><button class="btn-o ac" id="wfBtn" ${wikiBusy?'disabled':''}>${esc(wikiBusy?wikiProg:t.wf)}</button><button class="btn-o" id="wrBtn">${esc(t.wr)}</button></div></div>
+    <div class="dz" id="dz"><b>${esc(t.dz)}</b><p class="mu">${esc(t.dh2)}</p><div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn-o" id="cfBtn">${esc(t.cf)}</button><button class="btn-o" id="caBtn">${esc(t.ca)}</button></div><div class="mu" id="fm" style="margin-top:6px;color:var(--br)"></div><input id="fi" type="file" accept="image/*" multiple class="hide"><input id="si" type="file" accept="image/*" class="hide"></div>
+    <div class="toolbar"><div class="seg">${[['all',t.fa],['c',t.src.c+'/'+t.src.w],['m',t.src.d]].map(([k,l])=>`<button class="${filterI===k?'act':''}" data-fi="${k}">${esc(l)}</button>`).join('')}</div><input class="srch" id="is" value="${esc(qI)}" placeholder="…"></div>
+    <div class="wgrid">${fil.map(it=>{const sl=slug(it.d.n),im=imgFor(it);return `<div class="lcard"><div class="art${it.kind==='r'?' res':''}"><img src="${esc(im.u)}" alt="${esc(it.d.n)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fbFor(it)}'"></div><div class="body" style="--tc:${it.kind==='w'?TC[it.d.t]:'#d4a24c'}"><b>${esc(it.d.n)}</b><small>${esc(t.cs)} ${(it.d.r||it.d.c).replace('-','–')} · ${esc(t.src[im.s])}</small><div class="iacts"><button data-up="${sl}">${esc(t.up)}</button><button data-ur="${sl}">URL</button>${im.s==='c'?`<button data-dl="${sl}">✕</button>`:''}<a target="_blank" rel="noopener noreferrer" href="https://thehuntercotw.fandom.com/wiki/Special:Search?query=${encodeURIComponent(it.d.n)}">Wiki ↗</a></div></div></div>`}).join('')}</div>`;
+    document.getElementById('wfBtn').onclick=fetchWiki;
+    document.getElementById('wrBtn').onclick=()=>{WIKI={};lsSave();render()};
+    document.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>{filterI=b.dataset.fi;render()});
+    document.getElementById('is').oninput=e=>{qI=e.target.value.toLowerCase();render()};
+    const fi=document.getElementById('fi'),si=document.getElementById('si');let pSlug='';
+    const bulk=async files=>{const all=[...allR(),...W],bad=[];let ok=0;const d=await idb().catch(()=>null);for(const f of files){const s=slug(f.name.replace(/\.[^.]+$/,'')),it=all.filter(a=>s.includes(slug(a.n))).sort((a,b)=>slug(b.n).length-slug(a.n).length)[0]||(s.length>4&&all.find(a=>slug(a.n).includes(s)));if(!it){bad.push(f.name);continue}const k=slug(it.n);IM[k]=URL.createObjectURL(f);ok++;if(d)d.transaction('i','readwrite').objectStore('i').put(f,k)}render();const fm=document.getElementById('fm');if(fm)fm.textContent=t.ms(ok,bad)};
+    document.getElementById('cfBtn').onclick=()=>fi.click();fi.onchange=e=>bulk(e.target.files);
+    const dz=document.getElementById('dz');dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');bulk(e.dataTransfer.files)};
+    document.getElementById('caBtn').onclick=async()=>{const d=await idb().catch(()=>null);if(d)d.transaction('i','readwrite').objectStore('i').clear();IM={};render()};
+    document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{pSlug=b.dataset.up;si.click()});
+    si.onchange=async e=>{const f=e.target.files?.[0];if(!f||!pSlug)return;IM[pSlug]=URL.createObjectURL(f);const d=await idb().catch(()=>null);if(d)d.transaction('i','readwrite').objectStore('i').put(f,pSlug);render()};
+    document.querySelectorAll('[data-ur]').forEach(b=>b.onclick=async()=>{const u=prompt('Image URL:',IM[b.dataset.ur]?.startsWith('http')?IM[b.dataset.ur]:'');if(!u)return;IM[b.dataset.ur]=u.trim();const d=await idb().catch(()=>null);if(d)d.transaction('i','readwrite').objectStore('i').put(u.trim(),b.dataset.ur);render()});
+    document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{delete IM[b.dataset.dl];const d=await idb().catch(()=>null);if(d)d.transaction('i','readwrite').objectStore('i').delete(b.dataset.dl);render()});
+  }
+}
+document.getElementById('goHome').onclick=()=>{view='wheel';render()};
+document.getElementById('langSel').onchange=e=>{cfg.lang=e.target.value;lsSave();render()};
+document.getElementById('muteBtn').onclick=()=>{cfg.muted=!cfg.muted;lsSave();render()};
+document.getElementById('themeBtn').onclick=()=>{cfg.theme=cfg.theme==='dark'?'light':'dark';lsSave();render()};
+(async()=>{lsLoad();await loadIm();render();if(!Object.keys(WIKI).length)fetchWiki()})();
+</script>
+</body>
+</html>
