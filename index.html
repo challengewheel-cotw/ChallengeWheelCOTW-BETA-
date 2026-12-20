@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>theHunter Challenge-Rad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2eee4;--fg:#1d1d1b;--cd:#fff;--ac:#b8731a;--mu:#6b665c;--ok:#2e7d32;--no:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161a;--fg:#eee;--cd:#1f2329;--ac:#e0a030;--mu:#9aa0a8;--ok:#66bb6a;--no:#ef5350}}
+:root[data-theme=dark]{--bg:#14161a;--fg:#eee;--cd:#1f2329;--ac:#e0a030;--mu:#9aa0a8;--ok:#66bb6a;--no:#ef5350}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:4px 0 10px;text-align:center}
+.c{background:var(--cd);border-radius:12px;padding:12px;margin:10px 0}
+button{width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:var(--ac);color:#111;margin:10px 0}
+button:disabled{opacity:.5}
+.k b{display:inline-block;min-width:26px;text-align:center;margin:2px;padding:3px 6px;border-radius:6px;border:2px solid var(--mu);font-size:14px}
+.k b.ok{border-color:var(--ok);color:var(--ok)}.k b.no{border-color:var(--no);color:var(--no)}
+summary{font-weight:700;cursor:pointer}
+label{display:block;padding:3px 0}
+h4{margin:10px 0 2px;color:var(--mu)}
+#dd{columns:2}#dd label{break-inside:avoid;font-size:14px}
+input[type=text]{padding:6px;width:40%;font-size:15px}
+.m{color:var(--mu);font-size:14px}
+p{margin:6px 0}
+#rl{position:relative;height:150px;overflow:hidden;perspective:520px;border-radius:12px;background:var(--cd);margin:10px 0}
+#rl:before,#rl:after{content:"";position:absolute;top:0;bottom:0;width:16%;z-index:2;pointer-events:none}
+#rl:before{left:0;background:linear-gradient(90deg,var(--cd),transparent)}
+#rl:after{right:0;background:linear-gradient(270deg,var(--cd),transparent)}
+#mk{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ac);z-index:3;box-shadow:0 0 10px var(--ac)}
+.cd{position:absolute;left:50%;margin-left:-56px;top:8px;width:112px;height:134px;box-sizing:border-box;border-radius:8px;overflow:hidden;background:#222;border-bottom:4px solid var(--rc,#888);color:#fff;font-size:11px;text-align:center}
+.cd img{display:block;width:100%;height:84px;object-fit:cover}
+.cd span{display:block;padding:3px 4px;line-height:1.15;max-height:42px;overflow:hidden}
+.cd.w{box-shadow:0 0 16px 2px var(--ac)}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.g .cd{position:relative;left:0;top:0;margin:0}
+.rr:after{content:"🔁";position:absolute;top:2px;right:4px}
+</style></head><body><main>
+<h1>🦌 theHunter Challenge-Rad</h1>
+<details id="dl" class="c"><summary>Meine DLCs &amp; Bilder</summary>
+<p class="m">Haken raus bei allem, was du nicht besitzt. Wird im Browser gespeichert. Klassenbereiche der Reviere und Waffen sind Näherungswerte.</p>
+<div id="dd"></div>
+<h4>Eigenes Revier (z. B. neue Karten)</h4>
+<input id="cn" type="text" placeholder="Name"> <input id="cr" type="text" placeholder="Klassen, z. B. 1-8"> <button id="ad" style="width:auto;padding:6px 14px;font-size:15px;margin:0">+</button>
+<h4>Eigene Bilder</h4>
+<p class="m">Dateiname = Name der Waffe oder des Reviers, z. B. „Ranger 243.jpg“ oder „Yukon Valley.png“. Mehrere Dateien auf einmal sind möglich, sie bleiben im Browser gespeichert. Ohne Bild zeichnet die Seite eine eigene Karte.</p>
+<input id="fi" type="file" accept="image/*" multiple> <button id="fx" style="width:auto;padding:6px 14px;font-size:15px;margin:6px 0">Bilder löschen</button>
+<div id="fm" class="m"></div>
+</details>
+<div class="c"><label>Mindestens <select id="nn"><option>3<option>4<option>5<option>6<option>7<option>8</select> Waffen</label>
+<label><input type="checkbox" id="hc" checked> Handicap zusätzlich zur Challenge</label></div>
+<div id="rl"><i id="mk"></i></div>
+<button id="bt"></button>
+<div id="rs" class="c"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),sl=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),du=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+const PK={ass:'Assorted Sidearms',wp1:'Weapon Pack 1',wp2:'Weapon Pack 2',wp3:'Weapon Pack 3',duck:'Duck and Cover',goose:'Wild Goose Chase Gear',smoke:'Smoking Barrels',hcw:'High Caliber Weapons',mod:'Modern Rifle Pack',rap:'Rapid Hunt Rifle Pack',hc:'Hunters’ Choice Bolt-Action',hpp:'Hunter Power Pack',hth:'High Tech Hunting Pack',bear:'Bearclaw Bow'};
+const M0=`Hirschfelden|1-6||f
+Layton Lake|1-8||f
+Medved-Taiga|1-9|med|t
+Vurhonga Savanna|1-9|vur|s
+Parque Fernando|1-8|par|d
+Yukon Valley|1-9|yuk|t
+Cuatro Colinas|1-6|cua|d
+Silver Ridge Peaks|1-8|sil|m
+Te Awaroa|1-6|awa|m
+Rancho del Arroyo|1-7|ran|d
+Mississippi Acres|1-7|mis|w
+Revontuli Coast|1-8|rev|c
+New England Mountains|1-8|new|m
+Emerald Coast Australia|1-8|eme|c
+Sundarpatan Nepal|1-9|sun|m`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],c:a[1],k:a[2],b:a[3]}});
+const W=`Ranger .243|G|2-6|
+.270 Huntsman|G|4-8|
+Rangemaster 338|G|6-9|
+7mm Regent Magnum|G|5-8|
+.223 Docent|G|1-3|
+Whitlock Model 86 (.30-30)|G|3-6|
+Coachmate Lever (.45-70)|G|5-8|
+Caversham Steward 12G|S|1-8|
+Cacciatore 12G|S|1-8|
+Focoso .357|H|2-5|
+Rhino 454|H|4-9|
+Panther .44 Magnum|H|3-6|
+Razorback CB 60|B|1-8|
+Hawk Edge CB 70|B|1-8|
+Davani 40 (10 mm)|H|2-4|ass
+R.Cuomo .243|H|2-6|ass
+Rolleston .45 Colt|H|2-4|ass
+Virant .22LR|G|1-2|wp1
+Houyi Recurve|B|1-8|wp1
+CrossPoint CB 165|A|1-9|wp1
+Mangiafico 410/45 Colt|H|1-4|wp2
+Grelck Drilling|S|1-8|wp2
+Solokhin MN1890|G|4-7|wp2
+Andersson .22LR|H|1-2|wp3
+Eckers .30-06|G|4-8|wp3
+Vasquez Cyclone .45 (Luft)|G|2-4|wp3
+Nordin 20SA|S|1-6|duck
+Strecker SxS 20G|S|1-6|goose
+Miller Model 1891 (10G)|S|1-8|smoke
+M1 Iwaniec|G|4-8|smoke
+Hudzik .50 Caplock|G|4-8|smoke
+Strandberg 10SA|S|1-8|hcw
+Arzyna .300 Mag|G|6-9|hcw
+Moradi Model 1894|G|3-6|hcw
+Jernberg .45-70 (Contender)|H|5-8|hcw
+Zarza-10 .308|G|4-8|mod
+Zarza-15 .223|G|1-3|mod
+Zarza-15 .22LR|G|1-2|mod
+Perry .308|G|4-8|rap
+Quist Reaper 7.62x39|G|2-4|rap
+Hansson .30-06|G|4-8|rap
+Vallgarda .375|G|7-9|hc
+Fors Elite .300|G|2-5|hc
+Johansson .450|G|5-8|hc
+Olsson Model 23|G|4-8|hpp
+Malmer 7mm Magnum|G|5-8|hpp
+Tsurugi LRR .338|G|6-9|hpp
+Koter CB 65|B|1-8|hth
+Bearclaw CB 60|B|1-8|bear
+King 470DB|G|7-9|vur
+Alexander Longbow|B|1-8|sil
+Mårtensson 6.5mm|G|3-6|cua
+F.L. Sporter .303|G|4-7|awa
+Couso Model 1897|S|1-6|ran
+Kullman .22H|G|1-3|mis
+.300 Canning Magnum|G|6-9|yuk
+Curman .50 Inline|G|4-8|new
+Zagan Varminter .22-250|G|1-4|eme
+Gandhare .577/450|G|7-9|sun`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],t:a[1],r:a[2],k:a[3]}});
+const Z=`3 Diamant-Trophäen erlegt hast
+5 Gold-Trophäen oder besser erlegt hast
+jede Tierart des Reviers mindestens 1× erlegt hast
+je 1 Trophäe in Bronze, Silber, Gold und Diamant erlegt hast
+1 Great One erlegt hast (gibt es keins: 5 Gold-Trophäen)
+10 Kopfschüsse getroffen hast
+5 Tiere auf über 150 m erlegt hast
+3 Tiere auf über 250 m erlegt hast
+1 Tier auf über 350 m erlegt hast
+mit jeder gewürfelten Waffe 2 Tiere erlegt hast
+1 Tier der höchsten Klasse des Reviers erlegt hast
+je Klasse des Reviers 1 Tier erlegt hast
+25 Tiere insgesamt erlegt hast
+10 Weibchen erlegt hast
+3 seltene Fellvarianten erlegt hast
+1 superseltene Fellvariante erlegt hast
+5 verschiedene Tierarten in 60 Minuten Echtzeit erlegt hast
+10 Treffer in Folge ohne Fehlschuss gesetzt hast
+3 Tiere mit je einem Schuss ohne Nachsuche erlegt hast
+5 Tiere mit Bogen oder Armbrust erlegt hast
+1 Tier mit der Zusatzwaffe erlegt hast
+2 Doppelabschüsse (2 Tiere in 30 Sekunden) geschafft hast
+5 Tiere per Lockruf angelockt und erlegt hast
+8 Tiere nachts erlegt hast
+mit jeder Waffe ein Tier einer anderen Klasse erlegt hast
+je 1 Tier aus den 3 höchsten Klassen des Reviers erlegt hast
+5 Fährten bis zum Tier verfolgt und es erlegt hast
+3 Tiere über 100 m mit deiner schwächsten Waffe erlegt hast`.split('\n');
+const H=`Ohne Fernglas jagen
+Kein Schnellreisen
+Nur zu Fuß: keine Fahrzeuge
+Ohne Lockrufer und Lockvögel
+Ohne Duftstoffe
+Nur Pirsch: keine Hochsitze und Zelte
+Nur Ansitz: Hochsitz, Zelt oder Stuhl
+Ohne Zielfernrohr (nur Kimme/Korn oder Rotpunkt)
+Zielfernrohr nur auf niedrigster Vergrößerung
+Nur nachts jagen
+Nur bei Regen oder Nebel jagen
+Nur in der Dämmerung jagen
+Immer geduckt unterwegs, kein Sprinten
+Nur 1 Schuss pro Tier, kein Nachschuss
+Pro Waffe nur 1 Munitionspackung
+Nur Herz-Lungen-Schüsse, kein Kopfschuss
+Waffen strikt in Würfel-Reihenfolge einsetzen
+Waffenwechsel erst nach einem Abschuss
+Keine Karte öffnen
+Tiere nie markieren
+Jedes Tier vor dem Schuss per Fernglas ansprechen
+Zeitlimit: 60 Minuten Echtzeit
+Zeitlimit: 2 Stunden Echtzeit`.split('\n');
+/* Kartenbilder: selbst gezeichnete SVGs (Waffen nach Typ, Reviere nach Landschaft) */
+const TC={G:'#3d6db0',S:'#b9722a',H:'#b23b3b',B:'#3f8f4f',A:'#7a4fa8'},BC={f:'#4caf50',t:'#90caf9',s:'#ff9800',m:'#78909c',c:'#29b6f6',d:'#d4733b',w:'#6d9f71'};
+const WS={
+G:`<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='46' width='36' height='10'/><rect x='98' y='48' width='56' height='4'/><rect x='64' y='37' width='34' height='6' rx='3'/><rect x='68' y='43' width='3' height='4'/><rect x='90' y='43' width='3' height='4'/>`,
+S:`<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='45' width='34' height='12'/><rect x='96' y='45' width='58' height='6'/><rect x='96' y='52' width='58' height='5'/><rect x='104' y='58' width='24' height='7' rx='3'/>`,
+H:`<rect x='44' y='36' width='72' height='14' rx='3'/><rect x='116' y='40' width='12' height='6'/><path d='M50 50H72L68 78H52Z'/><path d='M78 50q6 12 16 0' fill='none' stroke-width='3'/>`,
+B:`<path d='M52 14Q122 50 52 86' fill='none' stroke-width='6'/><path d='M52 14V86M20 50H136' fill='none' stroke-width='2'/><path d='M136 50l-10-5v10z'/>`,
+A:`<rect x='24' y='47' width='96' height='7' rx='2'/><path d='M24 47L8 60L24 62Z'/><path d='M104 24Q140 50 104 76' fill='none' stroke-width='5'/><path d='M104 24V76' fill='none' stroke-width='2'/>`};
+const MS={
+f:['#8fc1e8',`<path d='M0 70Q40 52 80 68T160 62V100H0Z' fill='#3f7a3a'/><path d='M0 84Q50 70 100 82T160 78V100H0Z' fill='#2c5a2b'/><path d='M22 72l9-30 9 30zM52 76l7-24 7 24zM118 66l10-32 10 32z' fill='#173d20'/>`],
+t:['#b7c7d6',`<path d='M0 72Q50 62 100 72T160 68V100H0Z' fill='#eef3f6'/><path d='M14 76l10-34 10 34zM40 78l8-28 8 28zM110 74l12-38 12 38zM136 78l8-26 8 26z' fill='#1f3b33'/>`],
+s:['#f4a950',`<circle cx='120' cy='34' r='14' fill='#ffe28a'/><path d='M0 74Q60 66 160 76V100H0Z' fill='#b9873b'/><path d='M34 80V56' stroke='#3a2a12' stroke-width='4'/><ellipse cx='34' cy='50' rx='26' ry='7' fill='#3a2a12'/>`],
+m:['#86aad2',`<path d='M0 80L34 36L58 62L88 24L124 66L146 46L160 60V100H0Z' fill='#5b6b7c'/><path d='M88 24l-10 16 10-4 8 6zM34 36l-8 12 8-4 6 5z' fill='#fff'/><path d='M0 88Q60 74 160 88V100H0Z' fill='#2f4a35'/>`],
+c:['#8ccbea',`<rect y='62' width='160' height='38' fill='#2f78a8'/><path d='M122 62l5-34h8l5 34z' fill='#f2f2f2'/><path d='M126 38h14v6h-14z' fill='#c0392b'/><path d='M124 28h18l-9-9z' fill='#333'/><path d='M0 76q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0' stroke='#9fd3ee' fill='none'/>`],
+d:['#f0a35c',`<path d='M0 80V60h26l5-9h28l5 9h12v20z' fill='#a8562e'/><path d='M0 84Q80 74 160 84V100H0Z' fill='#c47d45'/><path d='M126 90V60M126 74h-10V64M126 70h10V62' stroke='#2f5d34' stroke-width='5' fill='none'/>`],
+w:['#a8c7b0',`<rect y='66' width='160' height='34' fill='#4a6f5a'/><path d='M20 70V48M34 70V40M48 70V52M118 70V44M132 70V54' stroke='#2b4a30' stroke-width='3'/>`]};
+const SV=b=>`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'>${b}</svg>`;
+const wsv=t=>SV(`<defs><radialGradient id='g' cx='.5' cy='.4' r='.8'><stop offset='0' stop-color='#fff' stop-opacity='.4'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><rect width='160' height='100' fill='${TC[t]}'/><rect width='160' height='100' fill='url(#g)'/><g fill='#111' stroke='#111'>${WS[t]}</g>`);
+const msv=b=>SV(`<defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='${MS[b][0]}'/><stop offset='1' stop-color='#fff'/></linearGradient></defs><rect width='160' height='100' fill='url(#s)'/>${MS[b][1]}`);
+const ZS=SV(`<rect width='160' height='100' fill='#3a3320'/><g fill='none' stroke='#e0a030' stroke-width='5'><circle cx='80' cy='50' r='34'/><circle cx='80' cy='50' r='20'/></g><circle cx='80' cy='50' r='7' fill='#e0a030'/>`);
+function V(it){
+ if(typeof it=='string')return{u:du(ZS),l:it,c:'#e0a030'};
+ const k=IM[sl(it.n)];
+ return it.t?{u:k||du(wsv(it.t)),l:`${it.n} · Kl. ${it.r.replace('-','–')}`,c:TC[it.t]}:{u:k||du(msv(it.b||'f')),l:it.n,c:BC[it.b||'f']};
+}
+const card=(it,x='')=>{const v=V(it);return `<div class="cd ${x}" style="--rc:${v.c}"><img src="${v.u}" alt=""><span>${E(v.l)}</span></div>`};
+/* Einstellungen und Bilder (Browser-Speicher) */
+let MAPS,off=new Set(['hpp','rap','new','par','mis','ran','awa','rev']),cu=[],S,busy=0,IM={},CS=[];
+const CW=122,RR=230;
+const ld=()=>{try{const j=JSON.parse(localStorage.getItem('hcw2')||'null');if(j){off=new Set(j.o);cu=j.c||[];return 1}}catch(e){}return 0};
+const sv=()=>{try{localStorage.setItem('hcw2',JSON.stringify({o:[...off],c:cu}))}catch(e){}};
+const idb=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('hcw',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>ok(r.result);r.onerror=()=>no()}catch(e){no()}});
+const rq=q=>new Promise(ok=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>ok([])});
+async function loadIm(){try{const d=await idb(),s=d.transaction('i').objectStore('i'),k=await rq(s.getAllKeys()),v=await rq(s.getAll());k.forEach((x,i)=>IM[x]=URL.createObjectURL(v[i]))}catch(e){}}
+/* Spiellogik */
+const R2=s=>s.split('-').map(Number),on=x=>!x.k||!off.has(x.k);
+const has=(w,c)=>{const[a,b]=R2(w.r);return c>=a&&c<=b};
+const cls=m=>{const[a,b]=R2(m.c),r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+const pool=()=>W.filter(w=>on(w)&&!S.w.includes(w)&&S.x!==w);
+const cov=()=>{const s=new Set();S.w.forEach(w=>cls({c:w.r}).forEach(c=>s.add(c)));return s};
+const unc=()=>{const v=cov();return cls(S.m).filter(c=>!v.has(c)&&!S.sk.includes(c))};
+/* Case-Opening-Rolle: Karten liegen auf einer Walze und rollen am Marker vorbei */
+function build(items){CS.forEach(e=>e.remove());CS=items.map((it,i)=>{const t=document.createElement('div');t.innerHTML=card(it);const d=t.firstChild;d._x=i*CW;$('rl').appendChild(d);return d})}
+function pos(o){CS.forEach(e=>{const t=(e._x-o)/RR;if(Math.abs(t)>1.45){e.style.display='none';return}e.style.display='';e.style.transform=`translateX(${RR*Math.sin(t)}px) translateZ(${RR*(Math.cos(t)-1)}px) rotateY(${t}rad)`;e.style.opacity=Math.max(.25,Math.cos(t))})}
+function idle(){const p=MAPS.filter(on);build(Array.from({length:14},(_,i)=>p[i%p.length]));pos(6*CW)}
+function roll(p,cb){
+ if(busy||!p.length)return;busy=1;$('bt').disabled=true;
+ const w=p[Math.random()*p.length|0],WI=42,it=[];
+ for(let i=0;i<50;i++)it.push(i==WI?w:p[Math.random()*p.length|0]);
+ build(it);
+ const tg=WI*CW+(Math.random()-.5)*CW*.6,T=6000,t0=performance.now();
+ (function f(n){const q=Math.min(1,(n-t0)/T);pos(tg*(1-Math.pow(1-q,4)));if(q<1)requestAnimationFrame(f);else{CS[WI].classList.add('w');busy=0;cb(w);ref()}})(t0);
+}
+function nx(){
+ const N=+$('nn').value;
+ if(!S.m)return['🎡 Revier öffnen',()=>roll(MAPS.filter(on),m=>{S.m=m})];
+ if(S.w.length<N)return[`🔫 Waffe ${S.w.length+1} von ${N} öffnen`,()=>roll(pool(),w=>S.w.push(w))];
+ const u=unc();
+ if(u.length){const p=pool().filter(w=>has(w,u[0]));
+  if(!p.length){S.sk.push(u[0]);return nx()}
+  return[`🔁 Klasse ${u[0]} fehlt: Waffe nachziehen`,()=>roll(p,w=>{S.w.push(w);S.rr.push(w)})]}
+ if(!S.x)return['🗡️ Zusatz-Slot öffnen (Schrot, Bogen, Handwaffe)',()=>roll(pool().filter(w=>'HSBA'.includes(w.t)),w=>{S.x=w})];
+ if(!S.c)return['🎯 Challenge öffnen',()=>roll(Z,z=>{S.c=z;S.h=$('hc').checked?H[Math.random()*H.length|0]:''})];
+ return['🔄 Neue Runde',reset];
+}
+function ref(){
+ const b=nx();$('bt').textContent=b[0];$('bt').onclick=b[1];$('bt').disabled=false;
+ let h='';
+ if(S.m){const v=cov();h+=`<div class="g">${card(S.m)}</div><div class="k">Klassen: ${cls(S.m).map(c=>`<b class="${v.has(c)?'ok':S.sk.includes(c)?'':'no'}">${c}</b>`).join('')}</div>`}
+ if(S.w.length)h+='<div class="g">'+S.w.map(w=>card(w,S.rr.includes(w)?'rr':'')).join('')+'</div>';
+ if(S.sk.length)h+=`<p class="m">Keine Waffe deiner DLCs deckt Klasse ${S.sk.join(', ')} ab.</p>`;
+ if(S.x)h+=`<p>🗡️ Zusatz-Slot</p><div class="g">${card(S.x)}</div>`;
+ if(S.c)h+=`<p>🎯 Du darfst das Revier erst verlassen, wenn du ${E(S.c)}.</p>`+(S.h?`<p>⚠️ Handicap: ${E(S.h)}</p>`:'');
+ $('rs').innerHTML=h||'<span class="m">Drück auf den Button, um zu starten.</span>';
+}
+function reset(){S={w:[],sk:[],rr:[]};idle();ref()}
+function init(){
+ MAPS=M0.concat(cu.map((a,i)=>({n:a[0],c:a[1],k:'c'+i,b:'f'})));
+ const mk=a=>a.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${off.has(k)?'':'checked'}> ${E(n)}</label>`).join('');
+ $('dd').innerHTML='<h4>Reviere</h4>'+mk(MAPS.filter(m=>m.k).map(m=>[m.k,m.n]))+'<h4>Waffenpakete</h4>'+mk(Object.entries(PK));
+ reset();
+}
+$('dd').onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?off.delete(k):off.add(k);sv();reset()};
+$('ad').onclick=()=>{const n=$('cn').value.trim(),r=$('cr').value.trim();if(n&&/^[1-9]-[1-9]$/.test(r)&&+r[0]<=+r[2]){cu.push([n,r]);sv();$('cn').value=$('cr').value='';init()}};
+$('nn').onchange=ref;
+$('fi').onchange=async e=>{
+ const all=[...MAPS,...W],ok=[],bad=[];let d;try{d=await idb()}catch(x){}
+ for(const f of e.target.files){
+  const s=sl(f.name.replace(/\.[^.]+$/,'')),it=all.filter(a=>s.includes(sl(a.n))).sort((a,b)=>sl(b.n).length-sl(a.n).length)[0]||(s.length>4&&all.find(a=>sl(a.n).includes(s)));
+  if(!it){bad.push(f.name);continue}
+  const k=sl(it.n);IM[k]=URL.createObjectURL(f);ok.push(it.n);
+  if(d)try{d.transaction('i','readwrite').objectStore('i').put(f,k)}catch(x){}}
+ $('fm').textContent=`${ok.length} Bilder zugeordnet`+(bad.length?`, nicht erkannt: ${bad.join(', ')}`:'');idle();ref()};
+$('fx').onclick=async()=>{try{const d=await idb();d.transaction('i','readwrite').objectStore('i').clear()}catch(e){}IM={};$('fm').textContent='Eigene Bilder gelöscht';idle();ref()};
+(async()=>{if(!ld())$('dl').open=true;await loadIm();init()})();
+</script></body></html>
+
