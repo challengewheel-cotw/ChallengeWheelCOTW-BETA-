@@ -64,13 +64,18 @@ const T={
  de:{tt:'🦌 theHunter Challenge-Rad',lg:'🌐 EN',opt:'Optionen, DLCs & Bilder',dlch:'Haken raus bei allem, was du nicht besitzt. Wird im Browser gespeichert. Klassenbereiche der Reviere und Waffen sind Näherungswerte.',snd:'🔊 Klick-Sound beim Drehen',crv:'Eigenes Revier (z. B. neue Karten)',p_n:'Name',p_c:'Klassen, z. B. 1-8',cimg:'Eigene Bilder',cimgh:'Dateiname = Name der Waffe oder des Reviers, z. B. „Ranger 243.jpg“ oder „Yukon Valley.png“. Mehrere Dateien auf einmal sind möglich, sie bleiben im Browser gespeichert. Ohne Bild zeichnet die Seite eine eigene Karte.',fx:'Bilder löschen',min:'Mindestens',wpn:'Waffen',hc:'Handicap zusätzlich zur Challenge',rev:'Reviere',wpk:'Waffenpakete',cl:'Kl.',b_rev:'🎡 Revier öffnen',b_w:(a,b)=>`🔫 Waffe ${a} von ${b} öffnen`,b_rr:c=>`🔁 Klasse ${c} fehlt: Waffe nachziehen`,b_ex:'🗡️ Zusatz-Slot öffnen (Schrot, Bogen, Handwaffe)',b_ch:'🎯 Challenge öffnen',b_nw:'🔄 Neue Runde',kls:'Klassen:',no_c:s=>`Keine Waffe deiner DLCs deckt Klasse ${s} ab.`,ex_t:'🗡️ Zusatz-Slot',ch_t:c=>`🎯 Du darfst das Revier erst verlassen, wenn du ${c}.`,hc_t:h=>`⚠️ Handicap: ${h}`,start:'Drück auf den Button, um zu starten.',im_ok:(a,b)=>`${a} Bilder zugeordnet`+(b?`, nicht erkannt: ${b}`:''),im_del:'Eigene Bilder gelöscht'},
  en:{tt:'🦌 theHunter Challenge Wheel',lg:'🌐 DE',opt:'Options, DLCs & Images',dlch:'Uncheck everything you do not own. Saved in your browser. Reserve and weapon class ranges are approximations.',snd:'🔊 Click sound while spinning',crv:'Custom Reserve (e.g. new maps)',p_n:'Name',p_c:'Classes, e.g. 1-8',cimg:'Custom Images',cimgh:'Filename = Weapon or reserve name, e.g. "Ranger 243.jpg" or "Yukon Valley.png". Multiple files supported, saved in browser. Uses drawn cards if empty.',fx:'Delete images',min:'At least',wpn:'Weapons',hc:'Add Handicap to Challenge',rev:'Reserves',wpk:'Weapon Packs',cl:'Cl.',b_rev:'🎡 Open Reserve',b_w:(a,b)=>`🔫 Open Weapon ${a} of ${b}`,b_rr:c=>`🔁 Class ${c} missing: Reroll weapon`,b_ex:'🗡️ Open Extra Slot (Shotgun, Bow, Handgun)',b_ch:'🎯 Open Challenge',b_nw:'🔄 New Round',kls:'Classes:',no_c:s=>`No weapon in your owned DLCs covers class ${s}.`,ex_t:'🗡️ Extra Slot',ch_t:c=>`🎯 You may only leave the reserve once you ${c}.`,hc_t:h=>`⚠️ Handicap: ${h}`,start:'Press the button to start.',im_ok:(a,b)=>`${a} images matched`+(b?`, unrecognized: ${b}`:''),im_del:'Custom images deleted'}
 };
-/* Hinterlegte Internet-Bild-URLs (Key = sl(Name)) */
+/* Paket 1: 10 Waffen-Bild-URLs (Key = sl(Name)) */
 const IU={
- ranger243:'https://nocookie.net',
- 270huntsman:'https://nocookie.net',
- rangemaster338:'https://nocookie.net',
- 7mmregentmagnum:'https://nocookie.net',
- 223docent:'https://nocookie.net'
+ ranger243:'https://static.wikia.nocookie.net/thehuntercotw/images/8/88/Ranger_.243.png',
+ 270huntsman:'https://static.wikia.nocookie.net/thehuntercotw/images/4/4e/.270_Huntsman.png',
+ rangemaster338:'https://static.wikia.nocookie.net/thehuntercotw/images/e/e0/Rangemaster_338.png',
+ 7mmregentmagnum:'https://static.wikia.nocookie.net/thehuntercotw/images/2/23/7mm_Regent_Magnum.png',
+ 223docent:'https://static.wikia.nocookie.net/thehuntercotw/images/0/07/.223_Docent.png',
+ whitlockmodel863030:'https://static.wikia.nocookie.net/thehuntercotw/images/6/6f/Whitlock_Model_86.png',
+ coachmatelever4570:'https://static.wikia.nocookie.net/thehuntercotw/images/b/b5/Coachmate_Lever_.45-70.png',
+ cavershamsteward12g:'https://static.wikia.nocookie.net/thehuntercotw/images/1/1d/Caversham_Steward_12G.png',
+ cacciatore12g:'https://static.wikia.nocookie.net/thehuntercotw/images/4/4b/Cacciatore_12G.png',
+ focoso357:'https://static.wikia.nocookie.net/thehuntercotw/images/8/87/Focoso_357.png'
 };
 const PK={ass:'Assorted Sidearms',wp1:'Weapon Pack 1',wp2:'Weapon Pack 2',wp3:'Weapon Pack 3',duck:'Duck and Cover',goose:'Wild Goose Chase Gear',smoke:'Smoking Barrels',hcw:'High Caliber Weapons',mod:'Modern Rifle Pack',rap:'Rapid Hunt Rifle Pack',hc:'Hunters’ Choice Bolt-Action',hpp:'Hunter Power Pack',hth:'High Tech Hunting Pack',bear:'Bearclaw Bow'};
 const M0=`Hirschfelden|1-6||f
@@ -146,7 +151,8 @@ Kullman .22H|G|1-3|mis
 .300 Canning Magnum|G|6-9|yuk
 Curman .50 Inline|G|4-8|new
 Zagan Varminter .22-250|G|1-4|eme
-Gandhare .577/450|G|7-9|sun.split('\n').map(l=>{const a=l.split('|');return{n:a[0],t:a[1],r:a[2],k:a[3]}}); const Z_DE=3 Diamant-Trophäen erlegt hast
+Gandhare .577/450|G|7-9|sun`.split('\n').map(l=>{const a=l.split('|');return{n:a[0],t:a[1],r:a[2],k:a[3]}});
+const Z_DE=`3 Diamant-Trophäen erlegt hast
 5 Gold-Trophäen oder besser erlegt hast
 jede Tierart des Reviers mindestens 1× erlegt hast
 je 1 Trophäe in Bronze, Silber, Gold und Diamant erlegt hast
@@ -173,7 +179,8 @@ je Klasse des Reviers 1 Tier erlegt hast
 mit jeder Waffe ein Tier einer anderen Klasse erlegt hast
 je 1 Tier aus den 3 höchsten Klassen des Reviers erlegt hast
 5 Fährten bis zum Tier verfolgt und es erlegt hast
-3 Tiere über 100 m mit deiner schwächsten Waffe erlegt hast.split('\n'); const Z_EN=harvested 3 Diamond trophies
+3 Tiere über 100 m mit deiner schwächsten Waffe erlegt hast`.split('\n');
+const Z_EN=`harvested 3 Diamond trophies
 harvested 5 Gold trophies or better
 harvested at least 1 of every species on the reserve
 harvested 1 Bronze, 1 Silver, 1 Gold, and 1 Diamond trophy
@@ -200,7 +207,8 @@ harvested 8 animals at night
 harvested a different animal class with each weapon
 harvested 1 animal from each of the 3 highest classes on the reserve
 tracked 5 trails all the way to the animal and harvested it
-harvested 3 animals over 100 m with your weakest weapon.split('\n'); const H_DE=Ohne Fernglas jagen
+harvested 3 animals over 100 m with your weakest weapon`.split('\n');
+const H_DE=`Ohne Fernglas jagen
 Kein Schnellreisen
 Nur zu Fuß: keine Fahrzeuge
 Ohne Lockrufer und Lockvögel
@@ -222,7 +230,8 @@ Keine Karte öffnen
 Tiere nie markieren
 Jedes Tier vor dem Schuss per Fernglas ansprechen
 Zeitlimit: 60 Minuten Echtzeit
-Zeitlimit: 2 Stunden Echtzeit.split('\n'); const H_EN=Hunt without binoculars
+Zeitlimit: 2 Stunden Echtzeit`.split('\n');
+const H_EN=`Hunt without binoculars
 No fast travel
 On foot only: no vehicles
 No callers or decoys
@@ -246,48 +255,47 @@ Spot every animal with binoculars before shooting
 Time limit: 60 real minutes
 Time limit: 2 real hours`.split('\n');
 
-/* Web Audio API Klick-Sound */
 let AC;
 function tick(win=0){
-if(!$('snd').checked)return;
-try{
-if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
-const o=AC.createOscillator(),g=AC.createGain();
-o.type=win?'triangle':'sine';
-o.frequency.setValueAtTime(win?520:900,AC.currentTime);
-if(win)o.frequency.exponentialRampToValueAtTime(880,AC.currentTime+.18);
-g.gain.setValueAtTime(win?.15:.05,AC.currentTime);
-g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(win?.22:.03));
-o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(win?.22:.03));
-}catch(e){}
+ if(!$('snd').checked)return;
+ try{
+  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=win?'triangle':'sine';
+  o.frequency.setValueAtTime(win?520:900,AC.currentTime);
+  if(win)o.frequency.exponentialRampToValueAtTime(880,AC.currentTime+.18);
+  g.gain.setValueAtTime(win?.15:.05,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(win?.22:.03));
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(win?.22:.03));
+ }catch(e){}
 }
 
 const TC={G:'#3d6db0',S:'#b9722a',H:'#b23b3b',B:'#3f8f4f',A:'#7a4fa8'},BC={f:'#4caf50',t:'#90caf9',s:'#ff9800',m:'#78909c',c:'#29b6f6',d:'#d4733b',w:'#6d9f71'};
 const WS={
-G:<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='46' width='36' height='10'/><rect x='98' y='48' width='56' height='4'/><rect x='64' y='37' width='34' height='6' rx='3'/><rect x='68' y='43' width='3' height='4'/><rect x='90' y='43' width='3' height='4'/>,
-S:<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='45' width='34' height='12'/><rect x='96' y='45' width='58' height='6'/><rect x='96' y='52' width='58' height='5'/><rect x='104' y='58' width='24' height='7' rx='3'/>,
-H:<rect x='44' y='36' width='72' height='14' rx='3'/><rect x='116' y='40' width='12' height='6'/><path d='M50 50H72L68 78H52Z'/><path d='M78 50q6 12 16 0' fill='none' stroke-width='3'/>,
-B:<path d='M52 14Q122 50 52 86' fill='none' stroke-width='6'/><path d='M52 14V86M20 50H136' fill='none' stroke-width='2'/><path d='M136 50l-10-5v10z'/>,
-A:<rect x='24' y='47' width='96' height='7' rx='2'/><path d='M24 47L8 60L24 62Z'/><path d='M104 24Q140 50 104 76' fill='none' stroke-width='5'/><path d='M104 24V76' fill='none' stroke-width='2'/>};
+G:`<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='46' width='36' height='10'/><rect x='98' y='48' width='56' height='4'/><rect x='64' y='37' width='34' height='6' rx='3'/><rect x='68' y='43' width='3' height='4'/><rect x='90' y='43' width='3' height='4'/>`,
+S:`<path d='M8 50L46 45L62 49V57L50 58L42 72H18L12 60Z'/><rect x='62' y='45' width='34' height='12'/><rect x='96' y='45' width='58' height='6'/><rect x='96' y='52' width='58' height='5'/><rect x='104' y='58' width='24' height='7' rx='3'/>`,
+H:`<rect x='44' y='36' width='72' height='14' rx='3'/><rect x='116' y='40' width='12' height='6'/><path d='M50 50H72L68 78H52Z'/><path d='M78 50q6 12 16 0' fill='none' stroke-width='3'/>`,
+B:`<path d='M52 14Q122 50 52 86' fill='none' stroke-width='6'/><path d='M52 14V86M20 50H136' fill='none' stroke-width='2'/><path d='M136 50l-10-5v10z'/>`,
+A:`<rect x='24' y='47' width='96' height='7' rx='2'/><path d='M24 47L8 60L24 62Z'/><path d='M104 24Q140 50 104 76' fill='none' stroke-width='5'/><path d='M104 24V76' fill='none' stroke-width='2'/>`};
 const MS={
-f:['#8fc1e8',<path d='M0 70Q40 52 80 68T160 62V100H0Z' fill='#3f7a3a'/><path d='M0 84Q50 70 100 82T160 78V100H0Z' fill='#2c5a2b'/><path d='M22 72l9-30 9 30zM52 76l7-24 7 24zM118 66l10-32 10 32z' fill='#173d20'/>],
-t:['#b7c7d6',<path d='M0 72Q50 62 100 72T160 68V100H0Z' fill='#eef3f6'/><path d='M14 76l10-34 10 34zM40 78l8-28 8 28zM110 74l12-38 12 38zM136 78l8-26 8 26z' fill='#1f3b33'/>],
-s:['#f4a950',<circle cx='120' cy='34' r='14' fill='#ffe28a'/><path d='M0 74Q60 66 160 76V100H0Z' fill='#b9873b'/><path d='M34 80V56' stroke='#3a2a12' stroke-width='4'/><ellipse cx='34' cy='50' rx='26' ry='7' fill='#3a2a12'/>],
-m:['#86aad2',<path d='M0 80L34 36L58 62L88 24L124 66L146 46L160 60V100H0Z' fill='#5b6b7c'/><path d='M88 24l-10 16 10-4 8 6zM34 36l-8 12 8-4 6 5z' fill='#fff'/><path d='M0 88Q60 74 160 88V100H0Z' fill='#2f4a35'/>],
-c:['#8ccbea',<rect y='62' width='160' height='38' fill='#2f78a8'/><path d='M122 62l5-34h8l5 34z' fill='#f2f2f2'/><path d='M126 38h14v6h-14z' fill='#c0392b'/><path d='M124 28h18l-9-9z' fill='#333'/><path d='M0 76q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0' stroke='#9fd3ee' fill='none'/>],
-d:['#f0a35c',<path d='M0 80V60h26l5-9h28l5 9h12v20z' fill='#a8562e'/><path d='M0 84Q80 74 160 84V100H0Z' fill='#c47d45'/><path d='M126 90V60M126 74h-10V64M126 70h10V62' stroke='#2f5d34' stroke-width='5' fill='none'/>],
-w:['#a8c7b0',<rect y='66' width='160' height='34' fill='#4a6f5a'/><path d='M20 70V48M34 70V40M48 70V52M118 70V44M132 70V54' stroke='#2b4a30' stroke-width='3'/>]};
-const SV=b=><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'>${b}</svg>;
-const wsv=t=>SV(<defs><radialGradient id='g' cx='.5' cy='.4' r='.8'><stop offset='0' stop-color='#fff' stop-opacity='.4'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><rect width='160' height='100' fill='${TC[t]}'/><rect width='160' height='100' fill='url(#g)'/><g fill='#111' stroke='#111'>${WS[t]}</g>);
-const msv=b=>SV(<defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='${MS[b][0]}'/><stop offset='1' stop-color='#fff'/></linearGradient></defs><rect width='160' height='100' fill='url(#s)'/>${MS[b][1]});
-const ZS=SV(<rect width='160' height='100' fill='#3a3320'/><g fill='none' stroke='#e0a030' stroke-width='5'><circle cx='80' cy='50' r='34'/><circle cx='80' cy='50' r='20'/></g><circle cx='80' cy='50' r='7' fill='#e0a030'/>);
+f:['#8fc1e8',`<path d='M0 70Q40 52 80 68T160 62V100H0Z' fill='#3f7a3a'/><path d='M0 84Q50 70 100 82T160 78V100H0Z' fill='#2c5a2b'/><path d='M22 72l9-30 9 30zM52 76l7-24 7 24zM118 66l10-32 10 32z' fill='#173d20'/>`],
+t:['#b7c7d6',`<path d='M0 72Q50 62 100 72T160 68V100H0Z' fill='#eef3f6'/><path d='M14 76l10-34 10 34zM40 78l8-28 8 28zM110 74l12-38 12 38zM136 78l8-26 8 26z' fill='#1f3b33'/>`],
+s:['#f4a950',`<circle cx='120' cy='34' r='14' fill='#ffe28a'/><path d='M0 74Q60 66 160 76V100H0Z' fill='#b9873b'/><path d='M34 80V56' stroke='#3a2a12' stroke-width='4'/><ellipse cx='34' cy='50' rx='26' ry='7' fill='#3a2a12'/>`],
+m:['#86aad2',`<path d='M0 80L34 36L58 62L88 24L124 66L146 46L160 60V100H0Z' fill='#5b6b7c'/><path d='M88 24l-10 16 10-4 8 6zM34 36l-8 12 8-4 6 5z' fill='#fff'/><path d='M0 88Q60 74 160 88V100H0Z' fill='#2f4a35'/>`],
+c:['#8ccbea',`<rect y='62' width='160' height='38' fill='#2f78a8'/><path d='M122 62l5-34h8l5 34z' fill='#f2f2f2'/><path d='M126 38h14v6h-14z' fill='#c0392b'/><path d='M124 28h18l-9-9z' fill='#333'/><path d='M0 76q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0' stroke='#9fd3ee' fill='none'/>`],
+d:['#f0a35c',`<path d='M0 80V60h26l5-9h28l5 9h12v20z' fill='#a8562e'/><path d='M0 84Q80 74 160 84V100H0Z' fill='#c47d45'/><path d='M126 90V60M126 74h-10V64M126 70h10V62' stroke='#2f5d34' stroke-width='5' fill='none'/>`],
+w:['#a8c7b0',`<rect y='66' width='160' height='34' fill='#4a6f5a'/><path d='M20 70V48M34 70V40M48 70V52M118 70V44M132 70V54' stroke='#2b4a30' stroke-width='3'/>`]};
+const SV=b=>`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'>${b}</svg>`;
+const wsv=t=>SV(`<defs><radialGradient id='g' cx='.5' cy='.4' r='.8'><stop offset='0' stop-color='#fff' stop-opacity='.4'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><rect width='160' height='100' fill='${TC[t]}'/><rect width='160' height='100' fill='url(#g)'/><g fill='#111' stroke='#111'>${WS[t]}</g>`);
+const msv=b=>SV(`<defs><linearGradient id='s' x2='0' y2='1'><stop offset='0' stop-color='${MS[b][0]}'/><stop offset='1' stop-color='#fff'/></linearGradient></defs><rect width='160' height='100' fill='url(#s)'/>${MS[b][1]}`);
+const ZS=SV(`<rect width='160' height='100' fill='#3a3320'/><g fill='none' stroke='#e0a030' stroke-width='5'><circle cx='80' cy='50' r='34'/><circle cx='80' cy='50' r='20'/></g><circle cx='80' cy='50' r='7' fill='#e0a030'/>`);
 function V(it){
-if(typeof it=='string')return{u:du(ZS),l:it,c:'#e0a030',fb:du(ZS),mp:0};
-const key=sl(it.n),k=IM[key]||IU[key];
-const fb=it.t?du(wsv(it.t)):du(msv(it.b||'f'));
-return it.t?{u:k||fb,fb,l:${it.n} · ${T[L].cl} ${it.r.replace('-','–')},c:TC[it.t],mp:0}:{u:k||fb,fb,l:it.n,c:BC[it.b||'f'],mp:1};
+ if(typeof it=='string')return{u:du(ZS),l:it,c:'#e0a030',fb:du(ZS),mp:0};
+ const key=sl(it.n),k=IM[key]||IU[key];
+ const fb=it.t?du(wsv(it.t)):du(msv(it.b||'f'));
+ return it.t?{u:k||fb,fb,l:`${it.n} · ${T[L].cl} ${it.r.replace('-','–')}`,c:TC[it.t],mp:0}:{u:k||fb,fb,l:it.n,c:BC[it.b||'f'],mp:1};
 }
-const card=(it,x='')=>{const v=V(it);return <div class="cd ${v.mp?'mp':''} ${x}" style="--rc:${v.c}"><img src="${v.u}" onerror="this.onerror=null;this.src='${v.fb}'" alt=""><span>${E(v.l)}</span></div>};
+const card=(it,x='')=>{const v=V(it);return `<div class="cd ${v.mp?'mp':''} ${x}" style="--rc:${v.c}"><img src="${v.u}" onerror="this.onerror=null;this.src='${v.fb}'" alt=""><span>${E(v.l)}</span></div>`};
 
 let MAPS,off=new Set(['hpp','rap','new','par','mis','ran','awa','rev']),cu=[],S,busy=0,IM={},CS=[];
 const CW=122,RR=230;
@@ -304,77 +312,77 @@ const pool=()=>W.filter(w=>on(w)&&!S.w.includes(w)&&S.x!==w);
 const cov=()=>{const s=new Set();S.w.forEach(w=>cls({c:w.r}).forEach(c=>s.add(c)));return s};
 const unc=()=>{const v=cov();return cls(S.m).filter(c=>!v.has(c)&&!S.sk.includes(c))};
 
-function build(items){CS.forEach(e=>e.remove());CS=items.map((it,i)=>{const t=document.createElement('div');t.innerHTML=card(it);const d=t.firstChild;d.x=iCW;$('rl').appendChild(d);return d})}
-function pos(o){CS.forEach(e=>{const t=(e.x-o)/RR;if(Math.abs(t)>1.45){e.style.display='none';return}e.style.display='';e.style.transform=translateX(${RR*Math.sin(t)}px) translateZ(${RR*(Math.cos(t)-1)}px) rotateY(${t}rad);e.style.opacity=Math.max(.25,Math.cos(t))})}
-function idle(){const p=MAPS.filter(on);build(Array.from({length:14},(,i)=>p[i%p.length]));pos(6CW)}
+function build(items){CS.forEach(e=>e.remove());CS=items.map((it,i)=>{const t=document.createElement('div');t.innerHTML=card(it);const d=t.firstChild;d._x=i*CW;$('rl').appendChild(d);return d})}
+function pos(o){CS.forEach(e=>{const t=(e._x-o)/RR;if(Math.abs(t)>1.45){e.style.display='none';return}e.style.display='';e.style.transform=`translateX(${RR*Math.sin(t)}px) translateZ(${RR*(Math.cos(t)-1)}px) rotateY(${t}rad)`;e.style.opacity=Math.max(.25,Math.cos(t))})}
+function idle(){const p=MAPS.filter(on);build(Array.from({length:14},(_,i)=>p[i%p.length]));pos(6*CW)}
 function roll(p,cb){
-if(busy||!p.length)return;busy=1;$('bt').disabled=true;
-const w=p[Math.random()p.length|0],WI=42,it=[];
-for(let i=0;i<50;i++)it.push(i==WI?w:p[Math.random()p.length|0]);
-build(it);
-const tg=WICW+(Math.random()-.5)CW.6,T0=6000,t0=performance.now();
-let lastIdx=-1;
-(function f(n){
-const q=Math.min(1,(n-t0)/T0),cur=tg(1-Math.pow(1-q,4));
-const idx=Math.round(cur/CW);
-if(idx!==lastIdx){lastIdx=idx;tick(0)}
-pos(cur);
-if(q<1)requestAnimationFrame(f);
-else{CS[WI].classList.add('w');tick(1);busy=0;cb(w);ref()}
-})(t0);
+ if(busy||!p.length)return;busy=1;$('bt').disabled=true;
+ const w=p[Math.random()*p.length|0],WI=42,it=[];
+ for(let i=0;i<50;i++)it.push(i==WI?w:p[Math.random()*p.length|0]);
+ build(it);
+ const tg=WI*CW+(Math.random()-.5)*CW*.6,T0=6000,t0=performance.now();
+ let lastIdx=-1;
+ (function f(n){
+  const q=Math.min(1,(n-t0)/T0),cur=tg*(1-Math.pow(1-q,4));
+  const idx=Math.round(cur/CW);
+  if(idx!==lastIdx){lastIdx=idx;tick(0)}
+  pos(cur);
+  if(q<1)requestAnimationFrame(f);
+  else{CS[WI].classList.add('w');tick(1);busy=0;cb(w);ref()}
+ })(t0);
 }
 function nx(){
-const N=+$('nn').value,t=T[L],Z=L=='de'?Z_DE:Z_EN,H=L=='de'?H_DE:H_EN;
-if(!S.m)return[t.b_rev,()=>roll(MAPS.filter(on),m=>{S.m=m})];
-if(S.w.length<N)return[t.b_w(S.w.length+1,N),()=>roll(pool(),w=>S.w.push(w))];
-const u=unc();
-if(u.length){const p=pool().filter(w=>has(w,u[0]));
-if(!p.length){S.sk.push(u[0]);return nx()}
-return[t.b_rr(u[0]),()=>roll(p,w=>{S.w.push(w);S.rr.push(w)})]}
-if(!S.x)return[t.b_ex,()=>roll(pool().filter(w=>'HSBA'.includes(w.t)),w=>{S.x=w})];
-if(!S.c)return[t.b_ch,()=>roll(Z.map((,i)=>i),zi=>{S.c=zi;S.h=$('hc').checked?(Math.random()*H.length|0):-1})];
-return[t.b_nw,reset];
+ const N=+$('nn').value,t=T[L],Z=L=='de'?Z_DE:Z_EN,H=L=='de'?H_DE:H_EN;
+ if(!S.m)return[t.b_rev,()=>roll(MAPS.filter(on),m=>{S.m=m})];
+ if(S.w.length<N)return[t.b_w(S.w.length+1,N),()=>roll(pool(),w=>S.w.push(w))];
+ const u=unc();
+ if(u.length){const p=pool().filter(w=>has(w,u[0]));
+  if(!p.length){S.sk.push(u[0]);return nx()}
+  return[t.b_rr(u[0]),()=>roll(p,w=>{S.w.push(w);S.rr.push(w)})]}
+ if(!S.x)return[t.b_ex,()=>roll(pool().filter(w=>'HSBA'.includes(w.t)),w=>{S.x=w})];
+ if(S.c===undefined)return[t.b_ch,()=>roll(Z,z=>{S.c=Z.indexOf(z);S.h=$('hc').checked?(Math.random()*H.length|0):-1})];
+ return[t.b_nw,reset];
 }
 function ref(){
-const b=nx(),t=T[L],Z=L=='de'?Z_DE:Z_EN,H=L=='de'?H_DE:H_EN;
-$('bt').textContent=b[0];$('bt').onclick=b[1];$('bt').disabled=false;
-let h='';
-if(S.m){const v=cov();h+=<div class="g">${card(S.m)}</div><div class="k">${t.kls} ${cls(S.m).map(c=>${c}).join('')}</div>}
-if(S.w.length)h+=''+S.w.map(w=>card(w,S.rr.includes(w)?'rr':'')).join('')+'';
-if(S.sk.length)h+=<p class="m">${t.no_c(S.sk.join(', '))}</p>;
-if(S.x)h+=<p>${t.ex_t}</p><div class="g">${card(S.x)}</div>;
-if(S.c!==undefined)h+=<p>${t.ch_t(E(Z[S.c]))}</p>+(S.h>=0?<p>${t.hc_t(E(H[S.h]))}</p>:'');
-$('rs').innerHTML=h||<span class="m">${t.start}</span>;
+ const b=nx(),t=T[L],Z=L=='de'?Z_DE:Z_EN,H=L=='de'?H_DE:H_EN;
+ $('bt').textContent=b[0];$('bt').onclick=b[1];$('bt').disabled=false;
+ let h='';
+ if(S.m){const v=cov();h+=`<div class="g">${card(S.m)}</div><div class="k">${t.kls} ${cls(S.m).map(c=>`<b class="${v.has(c)?'ok':S.sk.includes(c)?'':'no'}">${c}</b>`).join('')}</div>`}
+ if(S.w.length)h+='<div class="g">'+S.w.map(w=>card(w,S.rr.includes(w)?'rr':'')).join('')+'</div>';
+ if(S.sk.length)h+=`<p class="m">${t.no_c(S.sk.join(', '))}</p>`;
+ if(S.x)h+=`<p>${t.ex_t}</p><div class="g">${card(S.x)}</div>`;
+ if(S.c!==undefined)h+=`<p>${t.ch_t(E(Z[S.c]))}</p>`+(S.h>=0?`<p>${t.hc_t(E(H[S.h]))}</p>`:'');
+ $('rs').innerHTML=h||`<span class="m">${t.start}</span>`;
 }
 function applyLang(){
-const t=T[L];
-document.documentElement.lang=L;
-$('tt').textContent=t.tt;$('lg').textContent=t.lg;$('s_opt').textContent=t.opt;
-$('s_dlch').textContent=t.dlch;$('s_snd').textContent=t.snd;$('s_crv').textContent=t.crv;
-$('cn').placeholder=t.p_n;$('cr').placeholder=t.p_c;$('s_cimg').textContent=t.cimg;
-$('s_cimgh').textContent=t.cimgh;$('fx').textContent=t.fx;$('s_min').textContent=t.min;
-$('s_wpn').textContent=t.wpn;$('s_hc').textContent=t.hc;
-const mk=a=>a.map(([k,n])=><label><input type="checkbox" data-k="${k}" ${off.has(k)?'':'checked'}> ${E(n)}</label>).join('');
-$('dd').innerHTML=<h4>${t.rev}</h4>+mk(MAPS.filter(m=>m.k).map(m=>[m.k,m.n]))+<h4>${t.wpk}</h4>+mk(Object.entries(PK));
-ref();
+ const t=T[L];
+ document.documentElement.lang=L;
+ $('tt').textContent=t.tt;$('lg').textContent=t.lg;$('s_opt').textContent=t.opt;
+ $('s_dlch').textContent=t.dlch;$('s_snd').textContent=t.snd;$('s_crv').textContent=t.crv;
+ $('cn').placeholder=t.p_n;$('cr').placeholder=t.p_c;$('s_cimg').textContent=t.cimg;
+ $('s_cimgh').textContent=t.cimgh;$('fx').textContent=t.fx;$('s_min').textContent=t.min;
+ $('s_wpn').textContent=t.wpn;$('s_hc').textContent=t.hc;
+ const mk=a=>a.map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${off.has(k)?'':'checked'}> ${E(n)}</label>`).join('');
+ $('dd').innerHTML=`<h4>${t.rev}</h4>`+mk(MAPS.filter(m=>m.k).map(m=>[m.k,m.n]))+`<h4>${t.wpk}</h4>`+mk(Object.entries(PK));
+ ref();
 }
 function reset(){S={w:[],sk:[],rr:[]};idle();ref()}
 function init(){
-MAPS=M0.concat(cu.map((a,i)=>({n:a[0],c:a[1],k:'c'+i,b:'f'})));
-applyLang();reset();
+ MAPS=M0.concat(cu.map((a,i)=>({n:a[0],c:a[1],k:'c'+i,b:'f'})));
+ applyLang();reset();
 }
 $('lg').onclick=()=>{L=L=='de'?'en':'de';localStorage.setItem('hcw_lang',L);applyLang()};
 $('dd').onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?off.delete(k):off.add(k);sv();reset()};
 $('ad').onclick=()=>{const n=$('cn').value.trim(),r=$('cr').value.trim();if(n&&/^[1-9]-[1-9]$/.test(r)&&+r[0]<=+r[2]){cu.push([n,r]);sv();$('cn').value=$('cr').value='';init()}};
 $('nn').onchange=ref;
 $('fi').onchange=async e=>{
-const all=[...MAPS,...W],ok=[],bad=[],t=T[L];let d;try{d=await idb()}catch(x){}
-for(const f of e.target.files){
-const s=sl(f.name.replace(/.[^.]+$/,'')),it=all.filter(a=>s.includes(sl(a.n))).sort((a,b)=>sl(b.n).length-sl(a.n).length)[0]||(s.length>4&&all.find(a=>sl(a.n).includes(s)));
-if(!it){bad.push(f.name);continue}
-const k=sl(it.n);IM[k]=URL.createObjectURL(f);ok.push(it.n);
-if(d)try{d.transaction('i','readwrite').objectStore('i').put(f,k)}catch(x){}}
-$('fm').textContent=t.im_ok(ok.length,bad.join(', '));idle();ref()};
+ const all=[...MAPS,...W],ok=[],bad=[],t=T[L];let d;try{d=await idb()}catch(x){}
+ for(const f of e.target.files){
+  const s=sl(f.name.replace(/\.[^.]+$/,'')),it=all.filter(a=>s.includes(sl(a.n))).sort((a,b)=>sl(b.n).length-sl(a.n).length)[0]||(s.length>4&&all.find(a=>sl(a.n).includes(s)));
+  if(!it){bad.push(f.name);continue}
+  const k=sl(it.n);IM[k]=URL.createObjectURL(f);ok.push(it.n);
+  if(d)try{d.transaction('i','readwrite').objectStore('i').put(f,k)}catch(x){}}
+ $('fm').textContent=t.im_ok(ok.length,bad.join(', '));idle();ref()};
 $('fx').onclick=async()=>{try{const d=await idb();d.transaction('i','readwrite').objectStore('i').clear()}catch(e){}IM={};$('fm').textContent=T[L].im_del;idle();ref()};
 (async()=>{if(!ld())$('dl').open=true;await loadIm();init()})();
-
+</script></body></html>
